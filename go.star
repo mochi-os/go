@@ -16,7 +16,8 @@ def notify(topic, object="", title="", body="", url="", event_id="", name=""):
 
 # Fires the live-update websocket for 'message' and 'move' inserts (via
 # mochi.db.commit.fire). System messages (resign, draw offers) stay on direct
-# mochi.websocket.write.
+# mochi.websocket.write. Every frame that adds a chat row carries the row's id,
+# so a client tells two rows apart however alike they are.
 def go_commit_hook(table, kind, row_uid):
 	if table != "messages" or kind != "insert" or not row_uid:
 		return
@@ -29,6 +30,7 @@ def go_commit_hook(table, kind, row_uid):
 	if message["type"] == "message":
 		mochi.websocket.write(game["key"], {
 			"type": "message",
+			"id": message["id"],
 			"created": message["created"],
 			"member": message["member"],
 			"name": message["name"],
@@ -37,10 +39,12 @@ def go_commit_hook(table, kind, row_uid):
 	elif message["type"] == "move":
 		mochi.websocket.write(game["key"], {
 			"type": "move",
+			"id": message["id"],
 			"created": message["created"],
 			"member": message["member"],
 			"name": message["name"],
 			"body": message["body"],
+			"event": message["event"] or "",
 			"fen": game["fen"],
 			"previous_fen": game["previous_fen"] or "",
 			"sgf": game["sgf"],
@@ -821,16 +825,16 @@ def action_pass(a):
 		return
 
 
-	# Insert move message. The stored label is the bare pass marker; the
-	# frontend renders localised pass text and reads scores from the row.
+	# Insert move message. The event marks the row as a pass, which clients
+	# render as their own sentence; the body stays "Pass" for clients that
+	# predate the marker.
 	id = mochi.uid()
 	move_label = "Pass"
 
-	mochi.db.execute("insert into messages ( id, game, member, name, body, type, created ) values ( ?, ?, ?, ?, ?, 'move', ? )", id, game["id"], a.user.identity.id, a.user.identity.name, move_label, now)
+	mochi.db.execute("insert into messages ( id, game, member, name, body, type, event, created ) values ( ?, ?, ?, ?, ?, 'move', 'pass', ? )", id, game["id"], a.user.identity.id, a.user.identity.name, move_label, now)
 
-	# go_commit_hook fires the websocket from the row; the pass/score extras are
-	# not stored and the frontend does not consume them (body="Pass" is the marker,
-	# score comes from the FEN).
+	# go_commit_hook fires the websocket from the row; the score extras are not
+	# stored and the frontend does not consume them (score comes from the FEN).
 	mochi.db.commit.fire("messages", "insert", id)
 
 	other = get_opponent(game, a.user.identity.id)
@@ -880,7 +884,7 @@ def action_resign(a):
 	mochi.db.execute("insert into messages ( id, game, member, name, body, type, event, created ) values ( ?, ?, ?, ?, ?, 'system', 'resign', ? )", id, game["id"], a.user.identity.id, a.user.identity.name, msg, now)
 
 	# System messages bypass go_commit_hook - see its comment.
-	mochi.websocket.write(game["key"], {"type": "system", "event": "resign", "name": a.user.identity.name, "created": now, "body": msg, "winner": winner})
+	mochi.websocket.write(game["key"], {"type": "system", "id": id, "event": "resign", "name": a.user.identity.name, "created": now, "body": msg, "winner": winner})
 
 	p2p_data = {"game": game["id"], "created": now, "body": msg}
 	for key, value in state.items():
@@ -928,7 +932,7 @@ def action_draw_offer(a):
 	mochi.db.execute("insert into messages ( id, game, member, name, body, type, event, created ) values ( ?, ?, ?, ?, ?, 'system', 'draw_offer', ? )", id, game["id"], a.user.identity.id, a.user.identity.name, msg, now)
 
 	# Stays on direct write: same reason as action_resign above.
-	mochi.websocket.write(game["key"], {"type": "system", "event": "draw_offer", "name": a.user.identity.name, "created": now, "body": msg, "draw_offer": a.user.identity.id})
+	mochi.websocket.write(game["key"], {"type": "system", "id": id, "event": "draw_offer", "name": a.user.identity.name, "created": now, "body": msg, "draw_offer": a.user.identity.id})
 
 	p2p_data = {"game": game["id"], "created": now, "body": msg}
 	for key, value in state.items():
@@ -971,7 +975,7 @@ def action_draw_accept(a):
 	mochi.db.execute("insert into messages ( id, game, member, name, body, type, event, created ) values ( ?, ?, ?, ?, ?, 'system', 'draw_accept', ? )", id, game["id"], a.user.identity.id, a.user.identity.name, msg, now)
 
 	# Stays on direct write: same reason as action_resign above.
-	mochi.websocket.write(game["key"], {"type": "system", "event": "draw_accept", "name": a.user.identity.name, "created": now, "body": msg})
+	mochi.websocket.write(game["key"], {"type": "system", "id": id, "event": "draw_accept", "name": a.user.identity.name, "created": now, "body": msg})
 
 	p2p_data = {"game": game["id"], "created": now, "body": msg}
 	for key, value in state.items():
@@ -1014,7 +1018,7 @@ def action_draw_decline(a):
 	mochi.db.execute("insert into messages ( id, game, member, name, body, type, event, created ) values ( ?, ?, ?, ?, ?, 'system', 'draw_decline', ? )", id, game["id"], a.user.identity.id, a.user.identity.name, msg, now)
 
 	# Stays on direct write: same reason as action_resign above.
-	mochi.websocket.write(game["key"], {"type": "system", "event": "draw_decline", "name": a.user.identity.name, "created": now, "body": msg, "draw_offer": ""})
+	mochi.websocket.write(game["key"], {"type": "system", "id": id, "event": "draw_decline", "name": a.user.identity.name, "created": now, "body": msg, "draw_offer": ""})
 
 	p2p_data = {"game": game["id"], "created": now, "body": msg}
 	for key, value in state.items():
@@ -1087,7 +1091,7 @@ def action_score_accept(a):
 	mochi.db.execute("insert into messages ( id, game, member, name, body, type, event, created ) values ( ?, ?, ?, ?, ?, 'system', ?, ? )", id, game["id"], a.user.identity.id, a.user.identity.name, msg, event, now)
 
 	# Stays on direct write: same reason as action_resign above.
-	ws_data = {"type": "system", "event": event, "name": a.user.identity.name, "created": now, "body": msg}
+	ws_data = {"type": "system", "id": id, "event": event, "name": a.user.identity.name, "created": now, "body": msg}
 	for key, value in state.items():
 		ws_data[key] = value
 	mochi.websocket.write(game["key"], ws_data)
@@ -1131,7 +1135,7 @@ def action_score_resume(a):
 	mochi.db.execute("insert into messages ( id, game, member, name, body, type, event, created ) values ( ?, ?, ?, ?, ?, 'system', 'score_resume', ? )", id, game["id"], a.user.identity.id, a.user.identity.name, msg, now)
 
 	# Stays on direct write: same reason as action_resign above.
-	ws_data = {"type": "system", "event": "score_resume", "name": a.user.identity.name, "created": now, "body": msg}
+	ws_data = {"type": "system", "id": id, "event": "score_resume", "name": a.user.identity.name, "created": now, "body": msg}
 	for key, value in state.items():
 		ws_data[key] = value
 	mochi.websocket.write(game["key"], ws_data)
@@ -1321,14 +1325,18 @@ def event_move(e):
 
 	name = player_name(game, sender)
 
+	# The sender flags a pass with `pass`; the payload's `event` is the game's
+	# version tuple, not the row's marker.
+	marker = "pass" if e.content("pass") == True else ""
+
 	# A peer-chosen id that already names a row - a redelivery, or a collision
 	# with another game's message - inserts nothing, and then the hook would
 	# fire a frame for whichever game owns the existing row.
-	if mochi.db.execute("insert or ignore into messages ( id, game, member, name, body, type, created ) values ( ?, ?, ?, ?, ?, 'move', ? )", id, game["id"], sender, name, body, created) == 0:
+	if mochi.db.execute("insert or ignore into messages ( id, game, member, name, body, type, event, created ) values ( ?, ?, ?, ?, ?, 'move', ?, ? )", id, game["id"], sender, name, body, marker, created) == 0:
 		return
 
-	# go_commit_hook fires the websocket from the row; the inbound pass/score
-	# extras are not stored and the frontend does not consume them.
+	# go_commit_hook fires the websocket from the row; the inbound score extras
+	# are not stored and the frontend does not consume them.
 	mochi.db.commit.fire("messages", "insert", id)
 	notify("activity", game["id"], mochi.app.label("notifications.title.move"), mochi.app.label("notifications.body.played_move", name=name, move=body), "/go/" + game["id"], event_id="move:" + str(id), name=name)
 
@@ -1399,7 +1407,7 @@ def event_resign(e):
 	# shape across resign/draw_offer/draw_accept/draw_decline and the
 	# commit hook can't disambiguate from the row — see comment on
 	# go_commit_hook above.
-	ws_data = {"type": "system", "event": "resign", "name": sender_name, "created": now, "body": body}
+	ws_data = {"type": "system", "id": id, "event": "resign", "name": sender_name, "created": now, "body": body}
 	# A snapshot may have repaired more than this event's own subject, so send
 	# the applied state rather than just this event's fields. Otherwise an open
 	# client keeps stale values until it refetches.
@@ -1442,7 +1450,7 @@ def event_draw_offer(e):
 	mochi.db.execute("insert into messages ( id, game, member, name, body, type, event, created ) values ( ?, ?, ?, ?, ?, 'system', 'draw_offer', ? )", id, game["id"], sender, sender_name, body, now)
 
 	# Stays on direct write: same reason as event_resign above.
-	ws_data = {"type": "system", "event": "draw_offer", "name": sender_name, "created": now, "body": body, "draw_offer": sender}
+	ws_data = {"type": "system", "id": id, "event": "draw_offer", "name": sender_name, "created": now, "body": body, "draw_offer": sender}
 	# A snapshot may have repaired more than this event's own subject, so send
 	# the applied state rather than just this event's fields. Otherwise an open
 	# client keeps stale values until it refetches.
@@ -1478,7 +1486,7 @@ def event_draw_accept(e):
 	mochi.db.execute("insert into messages ( id, game, member, name, body, type, event, created ) values ( ?, ?, ?, ?, ?, 'system', 'draw_accept', ? )", id, game["id"], sender, sender_name, body, now)
 
 	# Stays on direct write: same reason as event_resign above.
-	ws_data = {"type": "system", "event": "draw_accept", "name": sender_name, "created": now, "body": body}
+	ws_data = {"type": "system", "id": id, "event": "draw_accept", "name": sender_name, "created": now, "body": body}
 	# A snapshot may have repaired more than this event's own subject, so send
 	# the applied state rather than just this event's fields. Otherwise an open
 	# client keeps stale values until it refetches.
@@ -1515,7 +1523,7 @@ def event_score_accept(e):
 	mochi.db.execute("insert into messages ( id, game, member, name, body, type, event, created ) values ( ?, ?, ?, ?, ?, 'system', ?, ? )", id, game["id"], sender, sender_name, body, event, now)
 
 	# Stays on direct write: same reason as event_resign above.
-	ws_data = {"type": "system", "event": event, "name": sender_name, "created": now, "body": body}
+	ws_data = {"type": "system", "id": id, "event": event, "name": sender_name, "created": now, "body": body}
 	for key, value in state.items():
 		ws_data[key] = value
 	mochi.websocket.write(game["key"], ws_data)
@@ -1544,7 +1552,7 @@ def event_score_resume(e):
 	mochi.db.execute("insert into messages ( id, game, member, name, body, type, event, created ) values ( ?, ?, ?, ?, ?, 'system', 'score_resume', ? )", id, game["id"], sender, sender_name, body, now)
 
 	# Stays on direct write: same reason as event_resign above.
-	ws_data = {"type": "system", "event": "score_resume", "name": sender_name, "created": now, "body": body}
+	ws_data = {"type": "system", "id": id, "event": "score_resume", "name": sender_name, "created": now, "body": body}
 	for key, value in state.items():
 		ws_data[key] = value
 	mochi.websocket.write(game["key"], ws_data)
@@ -1576,7 +1584,7 @@ def event_draw_decline(e):
 	mochi.db.execute("insert into messages ( id, game, member, name, body, type, event, created ) values ( ?, ?, ?, ?, ?, 'system', 'draw_decline', ? )", id, game["id"], sender, sender_name, body, now)
 
 	# Stays on direct write: same reason as event_resign above.
-	ws_data = {"type": "system", "event": "draw_decline", "name": sender_name, "created": now, "body": body, "draw_offer": ""}
+	ws_data = {"type": "system", "id": id, "event": "draw_decline", "name": sender_name, "created": now, "body": body, "draw_offer": ""}
 	# A snapshot may have repaired more than this event's own subject, so send
 	# the applied state rather than just this event's fields. Otherwise an open
 	# client keeps stale values until it refetches.

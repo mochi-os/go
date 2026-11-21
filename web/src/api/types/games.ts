@@ -47,8 +47,9 @@ export interface GameMessage {
   body: string
   type: MessageType
   // For type 'system': the event kind (resign / draw_offer / draw_accept /
-  // draw_decline), used to render localised text. Empty/absent on legacy
-  // rows, which fall back to `body`.
+  // draw_decline / score_accept / score_agreed / score_resume); for type
+  // 'move': 'pass' on a pass. Used to render localised text. Empty/absent on
+  // legacy rows, which fall back to `body`.
   event?: string
   created: number
 }

@@ -6,9 +6,10 @@ import type {
   UseInfiniteQueryResult,
   InfiniteData,
 } from '@tanstack/react-query'
-import { Trans, useLingui } from '@lingui/react/macro'
+import { useLingui } from '@lingui/react/macro'
 import { GameChatMessageList } from '@mochi/web'
 import type { GameMessage, GetMessagesResponse } from '@/api/games'
+import { MoveLine } from './move-line'
 
 interface ChatMessageListProps {
   messagesQuery: UseInfiniteQueryResult<
@@ -47,17 +48,9 @@ export function ChatMessageList({
         scoreAgreed: t`Score agreed`,
         scoreResumed: (name) => t`${name} resumed play`,
       }}
-      renderMove={(message, isSent) => {
-        // "Pass" is a stored sentinel (engine/server marker); localise it for
-        // display. Board coordinates are language-neutral.
-        const moveLabel = message.body === 'Pass' ? t`Pass` : message.body
-        const subject = isSent ? t`You` : message.name
-        return (
-          <Trans>
-            {subject} played <span className='font-mono'>{moveLabel}</span>
-          </Trans>
-        )
-      }}
+      renderMove={(message, isSent) => (
+        <MoveLine message={message} isSent={isSent} />
+      )}
     />
   )
 }

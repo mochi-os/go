@@ -114,6 +114,10 @@ msgstr "{name} ড্র প্রত্যাখ্যান করেছেন
 msgid "{name} offered a draw"
 msgstr "{name} ড্র-এর প্রস্তাব দিয়েছেন"
 
+#: src/features/go/components/move-line.tsx
+msgid "{name} passed"
+msgstr "{name} পাস করেছেন"
+
 #: src/features/go/components/chat-message-list.tsx
 msgid "{name} resigned"
 msgstr "{name} হার মেনে নিয়েছেন"
@@ -159,7 +163,7 @@ msgstr "{size}×{size} Go বোর্ড, আপনার পালা। ন�
 msgid "{size}×{size} Go board, your turn. Use arrow keys to navigate and Enter or Space to place a white stone."
 msgstr "{size}×{size} Go বোর্ড, আপনার পালা। নেভিগেট করতে তীর কী এবং সাদা পাথর রাখতে Enter বা Space ব্যবহার করুন।"
 
-#: src/features/go/components/chat-message-list.tsx
+#: src/features/go/components/move-line.tsx
 msgid "{subject} played <0>{moveLabel}</0>"
 msgstr "{subject} <0>{moveLabel}</0> খেলেছেন"
 
@@ -1885,7 +1889,6 @@ msgstr "মালিক"
 msgid "Parent"
 msgstr "প্যারেন্ট"
 
-#: src/features/go/components/chat-message-list.tsx
 #: src/features/go/index.tsx
 #: src/features/go/index.tsx
 msgid "Pass"
@@ -2762,13 +2765,17 @@ msgstr "{colLabel}{rowLabel} এ সাদা অঞ্চল"
 msgid "Year"
 msgstr "বছর"
 
-#: src/features/go/components/chat-message-list.tsx
+#: src/features/go/components/move-line.tsx
 msgid "You"
 msgstr "আপনি"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."
 msgstr "এই বিভাগে আপনার অ্যাক্সেস নেই।"
+
+#: src/features/go/components/move-line.tsx
+msgid "You passed"
+msgstr "আপনি পাস করেছেন"
 
 #: src/features/go/index.tsx
 msgid "You resigned — {opponentName} wins"
