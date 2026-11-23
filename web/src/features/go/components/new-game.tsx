@@ -10,12 +10,19 @@ import {
   GameNewGameDialog,
   Input,
   Label,
+  cn,
   getErrorMessage,
   toast,
   type Person,
 } from '@mochi/web'
 import { useSidebarContext } from '@/context/sidebar-context'
 import { useNewGameFriendsQuery, useCreateGameMutation } from '@/hooks/useGames'
+
+// The chosen option of a group: an outline button with the primary tint, so
+// the dialog's one solid button stays its primary action. The dark and hover
+// tints replace the outline variant's own backgrounds for those states.
+const SELECTED_OPTION =
+  'bg-primary/10 text-primary hover:bg-primary/15 dark:bg-primary/10'
 
 const BOARD_SIZES = [
   { value: 9, label: '9×9' },
@@ -119,10 +126,14 @@ export function NewGame() {
                 <Button
                   key={size.value}
                   type='button'
-                  variant={boardSize === size.value ? 'default' : 'outline'}
+                  variant='outline'
                   size='sm'
+                  aria-pressed={boardSize === size.value}
                   onClick={() => setBoardSize(size.value)}
-                  className='flex-1'
+                  className={cn(
+                    'flex-1',
+                    boardSize === size.value && SELECTED_OPTION
+                  )}
                 >
                   {size.label}
                 </Button>
@@ -139,9 +150,13 @@ export function NewGame() {
                 <Button
                   key={preset.value}
                   type='button'
-                  variant={komi === preset.value ? 'default' : 'outline'}
+                  variant='outline'
                   size='sm'
-                  className='shrink-0'
+                  aria-pressed={komi === preset.value}
+                  className={cn(
+                    'shrink-0',
+                    komi === preset.value && SELECTED_OPTION
+                  )}
                   onClick={() => setKomi(preset.value)}
                 >
                   {preset.label}
@@ -180,7 +195,6 @@ export function NewGame() {
         emptyMessage: t`No friends found`,
         cancel: <Trans>Cancel</Trans>,
         submit: t`Start game`,
-        submitting: t`Creating...`,
       }}
     />
   )
