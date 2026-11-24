@@ -171,9 +171,12 @@ GAME_TERMINAL = ["finished", "resigned", "draw"]
 GAME_DECLARABLE = ["active", "finished", "draw", "scoring"]
 
 # The longest decimal a peer's score or komi may be. The "numeric" pattern
-# admits any run of digits, and float() raises on one past the float range,
-# aborting the handler; no real figure on a 19x19 board needs more than a few.
-SCORE_LENGTH = 16
+# admits any run of digits, and float() raises on one past the float range
+# (about 309 digits), aborting the handler. A real figure is short, but the
+# shortest form of a float can still run to 18 characters (komi 0.14 makes
+# white's 1 a 1.1400000000000001), and a bound under that refused a
+# legitimate proposal on the opponent's side for good.
+SCORE_LENGTH = 32
 
 # Columns a websocket payload may carry. Everything this game holds is
 # visible to both players, so the public set is the whole snapshot -
