@@ -170,6 +170,11 @@ GAME_TERMINAL = ["finished", "resigned", "draw"]
 # being scored is still live, and either player can resume play from it.
 GAME_DECLARABLE = ["active", "finished", "draw", "scoring"]
 
+# The longest decimal a peer's score or komi may be. The "numeric" pattern
+# admits any run of digits, and float() raises on one past the float range,
+# aborting the handler; no real figure on a 19x19 board needs more than a few.
+SCORE_LENGTH = 16
+
 # Columns a websocket payload may carry. Everything this game holds is
 # visible to both players, so the public set is the whole snapshot -
 # unlike words, which must hold back racks and the bag.
@@ -220,7 +225,7 @@ def game_snapshot_valid(game, state):
 	for score in [state["score_black"], state["score_white"]]:
 		if score == "":
 			continue
-		if not mochi.text.valid(str(score), "numeric"):
+		if len(str(score)) > SCORE_LENGTH or not mochi.text.valid(str(score), "numeric"):
 			return False
 	return True
 
@@ -645,10 +650,12 @@ def action_score_accept(a):
 	id = mochi.uid()
 	mochi.db.execute("insert into messages ( id, game, member, name, body, type, event, created ) values ( ?, ?, ?, ?, ?, 'system', ?, ? )", id, game["id"], a.user.identity.id, a.user.identity.name, msg, event, now)
 
-	# A direct write, as game_resign's.
+	# The public columns only, as duel_system sends: the written state also
+	# carries the version tuple, whose event id would replace this row's marker
+	# and leave open clients wording the line from the stored English body.
 	ws_data = {"type": "system", "id": id, "event": event, "name": a.user.identity.name, "created": now, "body": msg}
-	for key, value in state.items():
-		ws_data[key] = value
+	for key in GAME_PUBLIC:
+		ws_data[key] = state[key]
 	mochi.websocket.write(game["key"], ws_data)
 
 	p2p_data = {"game": game["id"], "created": now, "body": msg}
@@ -689,10 +696,10 @@ def action_score_resume(a):
 	msg = mochi.app.label("notifications.body.score_resumed")
 	mochi.db.execute("insert into messages ( id, game, member, name, body, type, event, created ) values ( ?, ?, ?, ?, ?, 'system', 'score_resume', ? )", id, game["id"], a.user.identity.id, a.user.identity.name, msg, now)
 
-	# A direct write, as game_resign's.
+	# The public columns only, as action_score_accept sends.
 	ws_data = {"type": "system", "id": id, "event": "score_resume", "name": a.user.identity.name, "created": now, "body": msg}
-	for key, value in state.items():
-		ws_data[key] = value
+	for key in GAME_PUBLIC:
+		ws_data[key] = state[key]
 	mochi.websocket.write(game["key"], ws_data)
 
 	p2p_data = {"game": game["id"], "created": now, "body": msg}
@@ -762,9 +769,9 @@ def event_new(e):
 	# that stood here turned it into the 6.5 default on the opponent's host.
 	komi = e.content("komi")
 	if komi != None and komi != "":
-		if not mochi.text.valid(str(komi), "numeric"):
+		if len(str(komi)) > SCORE_LENGTH or not mochi.text.valid(str(komi), "numeric"):
 			return
-		komi = float(komi)
+		komi = float(str(komi))
 		if komi < 0 or komi > 10:
 			return
 	else:
@@ -903,26 +910,30 @@ def event_draw_accept(e):
 def event_draw_decline(e):
 	draw_declined(GAME, e)
 
-def score_same(stored, value):
-	"""Whether a peer's figure is the one our row stores: a REAL, or None or "" for no figure (game_state writes a None as ""), here; a number or "" on the wire."""
-	if stored == None or stored == "":
-		return value == ""
-	if value == None or value == "" or not mochi.text.valid(str(value), "numeric"):
-		return False
-	return float(str(value)) == float(stored)
+def score_figure(value):
+	"""(valid, figure): a peer's score figure as a number, or None for none ("" on the wire). Bounded before float(), which raises on a digit string past the float range."""
+	if value == None or value == "":
+		return True, None
+	text = str(value)
+	if len(text) > SCORE_LENGTH or not mochi.text.valid(text, "numeric"):
+		return False, None
+	return True, float(text)
 
 def score_bound(e, game):
-	"""Whether a score acceptance is one our row allows: an acceptance of the proposal we hold, in the sender's own name, which ends the game only once we have accepted too, on the outcome the proposal implies."""
-	if game["status"] != "scoring":
-		return False
-	if not score_same(game["score_black"], e.content("score_black")) or not score_same(game["score_white"], e.content("score_white")):
-		return False
+	"""Whether a score acceptance is one its own frame allows: one that keeps the game in scoring is the sender's own, and one that ends it clears scoring and declares exactly the outcome its own figures give.
+
+	Judged on the frame alone, never on our stored row: an acceptance can overtake the pass that made its proposal, and refusing it then would strand this replica behind the sender for good, since our reconcile from the lower state is dropped there. A modified client can still declare a result, as it can through a move; the games' trust model accepts that."""
 	status = e.content("status")
 	if status == "scoring":
 		return e.content("scoring") == e.header("from")
-	if game["scoring"] != e.header("to") or e.content("scoring") != "":
+	if status not in GAME_TERMINAL or e.content("scoring") != "":
 		return False
-	result, winner = score_result(game)
+	valid_black, black = score_figure(e.content("score_black"))
+	valid_white, white = score_figure(e.content("score_white"))
+	if not valid_black or not valid_white:
+		return False
+	result, winner = score_result({"score_black": black, "score_white": white,
+		"black": game["black"], "identity": game["identity"], "opponent": game["opponent"]})
 	return status == result and e.content("winner") == (winner or "")
 
 # Received a score-acceptance event. game_apply carries the whole agreed state,
@@ -934,12 +945,7 @@ def event_score_accept(e):
 		return
 	sender = e.header("from")
 
-	# Judged against our stored row, so a refusal answers with our state, as an
-	# ordering loss does: a peer that raced a resume converges on it, and one
-	# whose state outranks ours is refused our concurrent event and answers
-	# with its own, which the sync path applies.
 	if not score_bound(e, game):
-		game_reconcile(GAME, e, game)
 		return
 
 	sender_name = player_name(game, sender)
