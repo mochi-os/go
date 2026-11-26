@@ -114,6 +114,10 @@ msgstr "{name} 拒絕和棋"
 msgid "{name} offered a draw"
 msgstr "{name} 提出和棋"
 
+#: src/features/go/components/move-line.tsx
+msgid "{name} passed"
+msgstr "{name} 停了一手"
+
 #: src/features/go/components/chat-message-list.tsx
 msgid "{name} resigned"
 msgstr "{name} 認輸"
@@ -159,7 +163,7 @@ msgstr "{size}×{size} 圍棋棋盤,輪到你了。使用方向鍵導覽,按 Ent
 msgid "{size}×{size} Go board, your turn. Use arrow keys to navigate and Enter or Space to place a white stone."
 msgstr "{size}×{size} 圍棋棋盤,輪到你了。使用方向鍵導覽,按 Enter 或空白鍵落白子。"
 
-#: src/features/go/components/chat-message-list.tsx
+#: src/features/go/components/move-line.tsx
 msgid "{subject} played <0>{moveLabel}</0>"
 msgstr "{subject} 下了 <0>{moveLabel}</0>"
 
@@ -471,6 +475,7 @@ msgstr "{colLabel}{rowLabel}處黑方地域"
 msgid "Block {name}"
 msgstr "封鎖{name}"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocked by"
@@ -481,6 +486,7 @@ msgstr "被以下阻擋"
 msgid "Blocked navigation to untrusted link"
 msgstr "已封鎖前往不受信任連結的導航"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocks"
 msgstr "阻擋"
@@ -575,6 +581,10 @@ msgstr "已變更"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Changed {field}"
 msgstr "已變更{field}"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Changed class"
+msgstr "已變更類別"
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -1030,6 +1040,7 @@ msgstr "已同意和棋"
 msgid "Draw offered — waiting for {opponentName}"
 msgstr "已提議和棋 — 等待 {opponentName}"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicates"
 msgstr "重複"
@@ -1472,6 +1483,7 @@ msgstr "淺色"
 msgid "Link"
 msgstr "連結"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "連結"
@@ -1594,10 +1606,6 @@ msgstr "更多選項"
 msgid "Moved"
 msgstr "已移動"
 
-#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-msgid "Moved {field}"
-msgstr "已移動{field}"
-
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -1662,6 +1670,10 @@ msgstr "下個月"
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Next year"
 msgstr "下一年"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "No"
+msgstr "否"
 
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
@@ -1885,7 +1897,6 @@ msgstr "擁有者"
 msgid "Parent"
 msgstr "父項"
 
-#: src/features/go/components/chat-message-list.tsx
 #: src/features/go/index.tsx
 #: src/features/go/index.tsx
 msgid "Pass"
@@ -2024,6 +2035,7 @@ msgstr "重新導向至登入。"
 msgid "Reduce interest"
 msgstr "降低興趣"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Relates"
 msgstr "關聯"
@@ -2571,6 +2583,10 @@ msgstr "要求次數過多"
 msgid "Top"
 msgstr "最佳"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Top level"
+msgstr "頂層"
+
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "Travelling"
 msgstr "行進中"
@@ -2632,6 +2648,11 @@ msgid "United States"
 msgstr "美國"
 
 #: ../../../lib/web/src/components/audit-timeline.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
@@ -2766,13 +2787,21 @@ msgstr "{colLabel}{rowLabel}處白方地域"
 msgid "Year"
 msgstr "年"
 
-#: src/features/go/components/chat-message-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Yes"
+msgstr "是"
+
+#: src/features/go/components/move-line.tsx
 msgid "You"
 msgstr "您"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."
 msgstr "您沒有存取此區段的權限。"
+
+#: src/features/go/components/move-line.tsx
+msgid "You passed"
+msgstr "您停了一手"
 
 #: src/features/go/index.tsx
 msgid "You resigned — {opponentName} wins"

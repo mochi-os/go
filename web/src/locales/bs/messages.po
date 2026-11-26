@@ -114,6 +114,10 @@ msgstr "{name} je odbio/la remi"
 msgid "{name} offered a draw"
 msgstr "{name} je ponudio/la remi"
 
+#: src/features/go/components/move-line.tsx
+msgid "{name} passed"
+msgstr "{name} je preskočio/la potez"
+
 #: src/features/go/components/chat-message-list.tsx
 msgid "{name} resigned"
 msgstr "{name} se predao/la"
@@ -159,7 +163,7 @@ msgstr "{size}×{size} Go ploča, tvoj red. Koristi tipke sa strelicama za navig
 msgid "{size}×{size} Go board, your turn. Use arrow keys to navigate and Enter or Space to place a white stone."
 msgstr "{size}×{size} Go ploča, tvoj red. Koristi tipke sa strelicama za navigaciju i Enter ili Space za postavljanje bijelog kamena."
 
-#: src/features/go/components/chat-message-list.tsx
+#: src/features/go/components/move-line.tsx
 msgid "{subject} played <0>{moveLabel}</0>"
 msgstr "{subject} je odigrao <0>{moveLabel}</0>"
 
@@ -471,6 +475,7 @@ msgstr "Crna teritorija na {colLabel}{rowLabel}"
 msgid "Block {name}"
 msgstr "Blokiraj {name}"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocked by"
@@ -481,6 +486,7 @@ msgstr "Blokirao"
 msgid "Blocked navigation to untrusted link"
 msgstr "Blokirana navigacija na nepouzdani link"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocks"
 msgstr "Blokovi"
@@ -575,6 +581,10 @@ msgstr "Promijenjeno"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Changed {field}"
 msgstr "Promijenjeno {field}"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Changed class"
+msgstr "Klasa promijenjena"
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -1030,6 +1040,7 @@ msgstr "Remi dogovoren"
 msgid "Draw offered — waiting for {opponentName}"
 msgstr "Ponuđen remi — čeka se {opponentName}"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicates"
 msgstr "Duplikati"
@@ -1472,6 +1483,7 @@ msgstr "Svijetla"
 msgid "Link"
 msgstr "Veza"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "Veze"
@@ -1594,10 +1606,6 @@ msgstr "Više opcija"
 msgid "Moved"
 msgstr "Premješteno"
 
-#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-msgid "Moved {field}"
-msgstr "Premješteno {field}"
-
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -1662,6 +1670,10 @@ msgstr "Sljedeći mjesec"
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Next year"
 msgstr "Sljedeća godina"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "No"
+msgstr "Ne"
 
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
@@ -1885,7 +1897,6 @@ msgstr "Vlasnik"
 msgid "Parent"
 msgstr "Nadređeni"
 
-#: src/features/go/components/chat-message-list.tsx
 #: src/features/go/index.tsx
 #: src/features/go/index.tsx
 msgid "Pass"
@@ -2024,6 +2035,7 @@ msgstr "Preusmjeravanje na prijavu."
 msgid "Reduce interest"
 msgstr "Smanji interes"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Relates"
 msgstr "Povezuje"
@@ -2571,6 +2583,10 @@ msgstr "Previše zahtjeva"
 msgid "Top"
 msgstr "Najbolje"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Top level"
+msgstr "Najviši nivo"
+
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "Travelling"
 msgstr "Putovanje"
@@ -2632,6 +2648,11 @@ msgid "United States"
 msgstr "Sjedinjene Države"
 
 #: ../../../lib/web/src/components/audit-timeline.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
@@ -2766,13 +2787,21 @@ msgstr "Bijela teritorija na {colLabel}{rowLabel}"
 msgid "Year"
 msgstr "Godina"
 
-#: src/features/go/components/chat-message-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Yes"
+msgstr "Da"
+
+#: src/features/go/components/move-line.tsx
 msgid "You"
 msgstr "Vi"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."
 msgstr "Nemate pristup ovom odjeljku."
+
+#: src/features/go/components/move-line.tsx
+msgid "You passed"
+msgstr "Preskočili ste potez"
 
 #: src/features/go/index.tsx
 msgid "You resigned — {opponentName} wins"

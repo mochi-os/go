@@ -114,6 +114,10 @@ msgstr "{name}(e)k berdinketa ukatu du"
 msgid "{name} offered a draw"
 msgstr "{name}(e)k berdinketa eskaini du"
 
+#: src/features/go/components/move-line.tsx
+msgid "{name} passed"
+msgstr "{name}(e)k pasa egin du"
+
 #: src/features/go/components/chat-message-list.tsx
 msgid "{name} resigned"
 msgstr "{name} amore eman du"
@@ -159,7 +163,7 @@ msgstr "{size}×{size} Go taula, zure txanda. Erabili gezi-teklak nabigatzeko et
 msgid "{size}×{size} Go board, your turn. Use arrow keys to navigate and Enter or Space to place a white stone."
 msgstr "{size}×{size} Go taula, zure txanda. Erabili gezi-teklak nabigatzeko eta Sartu edo Zuriunea harri zuria jartzeko."
 
-#: src/features/go/components/chat-message-list.tsx
+#: src/features/go/components/move-line.tsx
 msgid "{subject} played <0>{moveLabel}</0>"
 msgstr "{subject} jokalariak <0>{moveLabel}</0> jokatu du"
 
@@ -471,6 +475,7 @@ msgstr "Lurralde beltza {colLabel}{rowLabel}-n"
 msgid "Block {name}"
 msgstr "Blokeatu {name}"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocked by"
@@ -481,6 +486,7 @@ msgstr "Blokeatzailea"
 msgid "Blocked navigation to untrusted link"
 msgstr "Konfiantzazkoa ez den estekarako nabigazioa blokeatu da"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocks"
 msgstr "Blokeak"
@@ -575,6 +581,10 @@ msgstr "Aldatuta"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Changed {field}"
 msgstr "{field} aldatu da"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Changed class"
+msgstr "Klasea aldatuta"
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -1030,6 +1040,7 @@ msgstr "Berdinketa adostuta"
 msgid "Draw offered — waiting for {opponentName}"
 msgstr "Berdinketa eskainita — {opponentName} itxaroten"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicates"
 msgstr "Bikoiztuak"
@@ -1472,6 +1483,7 @@ msgstr "Argia"
 msgid "Link"
 msgstr "Esteka"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "Estekak"
@@ -1594,10 +1606,6 @@ msgstr "Aukera gehiago"
 msgid "Moved"
 msgstr "Lekuz aldatuta"
 
-#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-msgid "Moved {field}"
-msgstr "{field} lekuz aldatu da"
-
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -1662,6 +1670,10 @@ msgstr "Hurrengo hilabetea"
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Next year"
 msgstr "Hurrengo urtea"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "No"
+msgstr "Ez"
 
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
@@ -1885,7 +1897,6 @@ msgstr "Jabea"
 msgid "Parent"
 msgstr "Gurasoa"
 
-#: src/features/go/components/chat-message-list.tsx
 #: src/features/go/index.tsx
 #: src/features/go/index.tsx
 msgid "Pass"
@@ -2024,6 +2035,7 @@ msgstr "Saio-hasierara birbideratzen."
 msgid "Reduce interest"
 msgstr "Murriztu interesa"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Relates"
 msgstr "Erlazionatuta dago"
@@ -2571,6 +2583,10 @@ msgstr "Eskaera gehiegi"
 msgid "Top"
 msgstr "Onenak"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Top level"
+msgstr "Goi-maila"
+
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "Travelling"
 msgstr "Bidaian"
@@ -2632,6 +2648,11 @@ msgid "United States"
 msgstr "Estatu Batuak"
 
 #: ../../../lib/web/src/components/audit-timeline.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
@@ -2766,13 +2787,21 @@ msgstr "Lurralde zuria {colLabel}{rowLabel}-en"
 msgid "Year"
 msgstr "Urtea"
 
-#: src/features/go/components/chat-message-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Yes"
+msgstr "Bai"
+
+#: src/features/go/components/move-line.tsx
 msgid "You"
 msgstr "Zu"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."
 msgstr "Ez duzu atal honetarako sarbiderik."
+
+#: src/features/go/components/move-line.tsx
+msgid "You passed"
+msgstr "Pasa egin duzu"
 
 #: src/features/go/index.tsx
 msgid "You resigned — {opponentName} wins"

@@ -114,6 +114,10 @@ msgstr "{name} адхіліў нічыю"
 msgid "{name} offered a draw"
 msgstr "{name} прапанаваў нічыю"
 
+#: src/features/go/components/move-line.tsx
+msgid "{name} passed"
+msgstr "{name} прапусціў ход"
+
 #: src/features/go/components/chat-message-list.tsx
 msgid "{name} resigned"
 msgstr "{name} здаўся"
@@ -159,7 +163,7 @@ msgstr "Дошка для Го {size}×{size}, ваш ход. Выкарысто
 msgid "{size}×{size} Go board, your turn. Use arrow keys to navigate and Enter or Space to place a white stone."
 msgstr "Дошка для Го {size}×{size}, ваш ход. Выкарыстоўвайце клавішы са стрэлкамі для навігацыі і Enter або Space, каб паставіць белы камень."
 
-#: src/features/go/components/chat-message-list.tsx
+#: src/features/go/components/move-line.tsx
 msgid "{subject} played <0>{moveLabel}</0>"
 msgstr "{subject} зрабіў ход <0>{moveLabel}</0>"
 
@@ -471,6 +475,7 @@ msgstr "Тэрыторыя чорных на {colLabel}{rowLabel}"
 msgid "Block {name}"
 msgstr "Заблакаваць {name}"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocked by"
@@ -481,6 +486,7 @@ msgstr "Заблакавана"
 msgid "Blocked navigation to untrusted link"
 msgstr "Заблакаваны пераход па ненадзейнай спасылцы"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocks"
 msgstr "Блокі"
@@ -575,6 +581,10 @@ msgstr "Зменена"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Changed {field}"
 msgstr "Зменена {field}"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Changed class"
+msgstr "Клас зменены"
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -1030,6 +1040,7 @@ msgstr "Нічыя прынята"
 msgid "Draw offered — waiting for {opponentName}"
 msgstr "Прапанавана нічыя — чаканне {opponentName}"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicates"
 msgstr "Дублікаты"
@@ -1472,6 +1483,7 @@ msgstr "Светлая"
 msgid "Link"
 msgstr "Спасылка"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "Спасылкі"
@@ -1594,10 +1606,6 @@ msgstr "Больш параметраў"
 msgid "Moved"
 msgstr "Перамешчана"
 
-#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-msgid "Moved {field}"
-msgstr "Перамешчана {field}"
-
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -1662,6 +1670,10 @@ msgstr "Наступны месяц"
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Next year"
 msgstr "Наступны год"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "No"
+msgstr "Не"
 
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
@@ -1885,7 +1897,6 @@ msgstr "Уладальнік"
 msgid "Parent"
 msgstr "Бацькоўскі"
 
-#: src/features/go/components/chat-message-list.tsx
 #: src/features/go/index.tsx
 #: src/features/go/index.tsx
 msgid "Pass"
@@ -2024,6 +2035,7 @@ msgstr "Перанакіраванне на ўваход."
 msgid "Reduce interest"
 msgstr "Зменшыць цікавасць"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Relates"
 msgstr "Звязана"
@@ -2571,6 +2583,10 @@ msgstr "Занадта шмат запытаў"
 msgid "Top"
 msgstr "Лепшае"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Top level"
+msgstr "Верхні ўзровень"
+
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "Travelling"
 msgstr "У дарозе"
@@ -2632,6 +2648,11 @@ msgid "United States"
 msgstr "Злучаныя Штаты"
 
 #: ../../../lib/web/src/components/audit-timeline.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
@@ -2766,13 +2787,21 @@ msgstr "Тэрыторыя белых на {colLabel}{rowLabel}"
 msgid "Year"
 msgstr "Год"
 
-#: src/features/go/components/chat-message-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Yes"
+msgstr "Так"
+
+#: src/features/go/components/move-line.tsx
 msgid "You"
 msgstr "Вы"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."
 msgstr "У вас няма доступу да гэтага раздзела."
+
+#: src/features/go/components/move-line.tsx
+msgid "You passed"
+msgstr "Вы прапусцілі ход"
 
 #: src/features/go/index.tsx
 msgid "You resigned — {opponentName} wins"

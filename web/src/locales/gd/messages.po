@@ -114,6 +114,10 @@ msgstr "Dhiùlt {name} an geall-cothrom"
 msgid "{name} offered a draw"
 msgstr "Thairg {name} geall-cothrom"
 
+#: src/features/go/components/move-line.tsx
+msgid "{name} passed"
+msgstr "Leig {name} seachad"
+
 #: src/features/go/components/chat-message-list.tsx
 msgid "{name} resigned"
 msgstr "Ghèill {name}"
@@ -159,7 +163,7 @@ msgstr "Bòrd Go {size}×{size}, do chuairt. Cleachd na h-iuchraichean saighde a
 msgid "{size}×{size} Go board, your turn. Use arrow keys to navigate and Enter or Space to place a white stone."
 msgstr "Bòrd Go {size}×{size}, do chuairt. Cleachd na h-iuchraichean saighde airson seòladh agus Enter no Space airson clach gheal a chur sìos."
 
-#: src/features/go/components/chat-message-list.tsx
+#: src/features/go/components/move-line.tsx
 msgid "{subject} played <0>{moveLabel}</0>"
 msgstr "Chluich {subject} <0>{moveLabel}</0>"
 
@@ -471,6 +475,7 @@ msgstr "Tìr dhubh aig {colLabel}{rowLabel}"
 msgid "Block {name}"
 msgstr "Bac {name}"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocked by"
@@ -481,6 +486,7 @@ msgstr "Bacte le"
 msgid "Blocked navigation to untrusted link"
 msgstr "Chaidh seòladaireachd gu ceangal neo-earbsach a bhacadh"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocks"
 msgstr "Blocaichean"
@@ -575,6 +581,10 @@ msgstr "Air atharrachadh"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Changed {field}"
 msgstr "Chaidh {field} atharrachadh"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Changed class"
+msgstr "Clas air atharrachadh"
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -1030,6 +1040,7 @@ msgstr "Chaidh aontachadh air geama ionann"
 msgid "Draw offered — waiting for {opponentName}"
 msgstr "Tarraing air a thabhann — a' feitheamh ri {opponentName}"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicates"
 msgstr "Dùblaichean"
@@ -1472,6 +1483,7 @@ msgstr "Soilleir"
 msgid "Link"
 msgstr "Ceangal"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "Ceanglaichean"
@@ -1594,10 +1606,6 @@ msgstr "Barrachd roghainnean"
 msgid "Moved"
 msgstr "Air a ghluasad"
 
-#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-msgid "Moved {field}"
-msgstr "Chaidh {field} a ghluasad"
-
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -1662,6 +1670,10 @@ msgstr "An ath-mhìos"
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Next year"
 msgstr "An ath-bhliadhna"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "No"
+msgstr "Chan eil"
 
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
@@ -1885,7 +1897,6 @@ msgstr "Sealbhadair"
 msgid "Parent"
 msgstr "Pàrant"
 
-#: src/features/go/components/chat-message-list.tsx
 #: src/features/go/index.tsx
 #: src/features/go/index.tsx
 msgid "Pass"
@@ -2024,6 +2035,7 @@ msgstr "Ag ath-stiùireadh dhan log a-steach."
 msgid "Reduce interest"
 msgstr "Lùghdaich an ùidh"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Relates"
 msgstr "A' buntainn"
@@ -2571,6 +2583,10 @@ msgstr "Cus iarrtasan"
 msgid "Top"
 msgstr "As fheàrr"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Top level"
+msgstr "Ìre àrd"
+
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "Travelling"
 msgstr "A' siubhal"
@@ -2632,6 +2648,11 @@ msgid "United States"
 msgstr "Stàitean Aonaichte"
 
 #: ../../../lib/web/src/components/audit-timeline.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
@@ -2766,13 +2787,21 @@ msgstr "Tìr Geal aig {colLabel}{rowLabel}"
 msgid "Year"
 msgstr "Bliadhna"
 
-#: src/features/go/components/chat-message-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Yes"
+msgstr "Tha"
+
+#: src/features/go/components/move-line.tsx
 msgid "You"
 msgstr "Thusa"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."
 msgstr "Chan eil cead-inntrigidh agad dhan earrann seo."
+
+#: src/features/go/components/move-line.tsx
+msgid "You passed"
+msgstr "Leig thu seachad"
 
 #: src/features/go/index.tsx
 msgid "You resigned — {opponentName} wins"

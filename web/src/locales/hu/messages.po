@@ -114,6 +114,10 @@ msgstr "{name} elutasította a döntetlent"
 msgid "{name} offered a draw"
 msgstr "{name} döntetlent ajánlott"
 
+#: src/features/go/components/move-line.tsx
+msgid "{name} passed"
+msgstr "{name} passzolt"
+
 #: src/features/go/components/chat-message-list.tsx
 msgid "{name} resigned"
 msgstr "{name} feladta"
@@ -159,7 +163,7 @@ msgstr "{size}×{size}-es Go-tábla, te jössz. Használja a nyílbillentyűket 
 msgid "{size}×{size} Go board, your turn. Use arrow keys to navigate and Enter or Space to place a white stone."
 msgstr "{size}×{size}-es Go-tábla, te jössz. Használja a nyílbillentyűket a navigáláshoz és az Entert vagy a szóközt fehér kő lerakásához."
 
-#: src/features/go/components/chat-message-list.tsx
+#: src/features/go/components/move-line.tsx
 msgid "{subject} played <0>{moveLabel}</0>"
 msgstr "{subject} lépett: <0>{moveLabel}</0>"
 
@@ -471,6 +475,7 @@ msgstr "Fekete terület a(z) {colLabel}{rowLabel} helyen"
 msgid "Block {name}"
 msgstr "{name} blokkolása"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocked by"
@@ -481,6 +486,7 @@ msgstr "Blokkolja"
 msgid "Blocked navigation to untrusted link"
 msgstr "Megbízhatatlan hivatkozásra való navigáció letiltva"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocks"
 msgstr "Blokkolja"
@@ -575,6 +581,10 @@ msgstr "Módosítva"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Changed {field}"
 msgstr "{field} módosítva"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Changed class"
+msgstr "Osztály módosítva"
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -1030,6 +1040,7 @@ msgstr "Döntetlen elfogadva"
 msgid "Draw offered — waiting for {opponentName}"
 msgstr "Döntetlent ajánlott — várakozás {opponentName} válaszára"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicates"
 msgstr "Duplikálja"
@@ -1472,6 +1483,7 @@ msgstr "Világos"
 msgid "Link"
 msgstr "Hivatkozás"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "Hivatkozások"
@@ -1594,10 +1606,6 @@ msgstr "További lehetőségek"
 msgid "Moved"
 msgstr "Áthelyezve"
 
-#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-msgid "Moved {field}"
-msgstr "{field} áthelyezve"
-
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -1662,6 +1670,10 @@ msgstr "Következő hónap"
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Next year"
 msgstr "Következő év"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "No"
+msgstr "Nem"
 
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
@@ -1885,7 +1897,6 @@ msgstr "Tulajdonos"
 msgid "Parent"
 msgstr "Szülő"
 
-#: src/features/go/components/chat-message-list.tsx
 #: src/features/go/index.tsx
 #: src/features/go/index.tsx
 msgid "Pass"
@@ -2024,6 +2035,7 @@ msgstr "Átirányítás a bejelentkezéshez."
 msgid "Reduce interest"
 msgstr "Érdeklődés csökkentése"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Relates"
 msgstr "Kapcsolódik"
@@ -2571,6 +2583,10 @@ msgstr "Túl sok kérés"
 msgid "Top"
 msgstr "Legjobbak"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Top level"
+msgstr "Legfelső szint"
+
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "Travelling"
 msgstr "Utazás"
@@ -2632,6 +2648,11 @@ msgid "United States"
 msgstr "Egyesült Államok"
 
 #: ../../../lib/web/src/components/audit-timeline.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
@@ -2766,13 +2787,21 @@ msgstr "Fehér terület a(z) {colLabel}{rowLabel} helyen"
 msgid "Year"
 msgstr "Év"
 
-#: src/features/go/components/chat-message-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Yes"
+msgstr "Igen"
+
+#: src/features/go/components/move-line.tsx
 msgid "You"
 msgstr "Ön"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."
 msgstr "Nincs hozzáférése ehhez a részhez."
+
+#: src/features/go/components/move-line.tsx
+msgid "You passed"
+msgstr "Ön passzolt"
 
 #: src/features/go/index.tsx
 msgid "You resigned — {opponentName} wins"

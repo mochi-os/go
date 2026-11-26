@@ -114,6 +114,10 @@ msgstr "{name} hafnaði jafntefli"
 msgid "{name} offered a draw"
 msgstr "{name} bauð jafntefli"
 
+#: src/features/go/components/move-line.tsx
+msgid "{name} passed"
+msgstr "{name} sagði pass"
+
 #: src/features/go/components/chat-message-list.tsx
 msgid "{name} resigned"
 msgstr "{name} gafst upp"
@@ -159,7 +163,7 @@ msgstr "{size}×{size} Go-borð, þín umferð. Notaðu örvalykla til að flett
 msgid "{size}×{size} Go board, your turn. Use arrow keys to navigate and Enter or Space to place a white stone."
 msgstr "{size}×{size} Go-borð, þín umferð. Notaðu örvalykla til að fletta og Enter eða Bil til að setja hvítan stein."
 
-#: src/features/go/components/chat-message-list.tsx
+#: src/features/go/components/move-line.tsx
 msgid "{subject} played <0>{moveLabel}</0>"
 msgstr "{subject} lék <0>{moveLabel}</0>"
 
@@ -471,6 +475,7 @@ msgstr "Svart svæði á {colLabel}{rowLabel}"
 msgid "Block {name}"
 msgstr "Loka á {name}"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocked by"
@@ -481,6 +486,7 @@ msgstr "Lokað af"
 msgid "Blocked navigation to untrusted link"
 msgstr "Blokkaði leiðsögn á ótraustan tengil"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocks"
 msgstr "Lokar"
@@ -575,6 +581,10 @@ msgstr "Breytt"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Changed {field}"
 msgstr "Breytti {field}"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Changed class"
+msgstr "Flokki breytt"
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -1030,6 +1040,7 @@ msgstr "Jafntefli samþykkt"
 msgid "Draw offered — waiting for {opponentName}"
 msgstr "Boð um jafntefli — beðið eftir {opponentName}"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicates"
 msgstr "Tvítekur"
@@ -1472,6 +1483,7 @@ msgstr "Ljóst"
 msgid "Link"
 msgstr "Tengill"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "Tenglar"
@@ -1594,10 +1606,6 @@ msgstr "Fleiri valkostir"
 msgid "Moved"
 msgstr "Fært"
 
-#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-msgid "Moved {field}"
-msgstr "Færði {field}"
-
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -1662,6 +1670,10 @@ msgstr "Næsti mánuður"
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Next year"
 msgstr "Næsta ár"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "No"
+msgstr "Nei"
 
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
@@ -1885,7 +1897,6 @@ msgstr "Eigandi"
 msgid "Parent"
 msgstr "Foreldri"
 
-#: src/features/go/components/chat-message-list.tsx
 #: src/features/go/index.tsx
 #: src/features/go/index.tsx
 msgid "Pass"
@@ -2024,6 +2035,7 @@ msgstr "Áframsendi á innskráningu."
 msgid "Reduce interest"
 msgstr "Minnka áhuga"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Relates"
 msgstr "Tengist"
@@ -2571,6 +2583,10 @@ msgstr "Of margar beiðnir"
 msgid "Top"
 msgstr "Hæst metið"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Top level"
+msgstr "Efsta stig"
+
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "Travelling"
 msgstr "Á ferðalagi"
@@ -2632,6 +2648,11 @@ msgid "United States"
 msgstr "Bandaríkin"
 
 #: ../../../lib/web/src/components/audit-timeline.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
@@ -2766,13 +2787,21 @@ msgstr "Hvítt svæði á {colLabel}{rowLabel}"
 msgid "Year"
 msgstr "Ár"
 
-#: src/features/go/components/chat-message-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Yes"
+msgstr "Já"
+
+#: src/features/go/components/move-line.tsx
 msgid "You"
 msgstr "Þú"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."
 msgstr "Þú hefur ekki aðgang að þessum hluta."
+
+#: src/features/go/components/move-line.tsx
+msgid "You passed"
+msgstr "Þú sagðir pass"
 
 #: src/features/go/index.tsx
 msgid "You resigned — {opponentName} wins"

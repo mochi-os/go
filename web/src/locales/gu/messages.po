@@ -114,6 +114,10 @@ msgstr "{name}એ ડ્રો નકાર્યો"
 msgid "{name} offered a draw"
 msgstr "{name}એ ડ્રોની દરખાસ્ત કરી"
 
+#: src/features/go/components/move-line.tsx
+msgid "{name} passed"
+msgstr "{name}એ પાસ કર્યું"
+
 #: src/features/go/components/chat-message-list.tsx
 msgid "{name} resigned"
 msgstr "{name}એ રાજીનામું આપ્યું"
@@ -159,7 +163,7 @@ msgstr "{size}×{size} Go બોર્ડ, તમારી પાળી. ને�
 msgid "{size}×{size} Go board, your turn. Use arrow keys to navigate and Enter or Space to place a white stone."
 msgstr "{size}×{size} Go બોર્ડ, તમારી પાળી. નેવિગેટ કરવા માટે એરો કી અને સફેદ પથ્થર મૂકવા માટે Enter અથવા Space વાપરો."
 
-#: src/features/go/components/chat-message-list.tsx
+#: src/features/go/components/move-line.tsx
 msgid "{subject} played <0>{moveLabel}</0>"
 msgstr "{subject} એ <0>{moveLabel}</0> રમ્યું"
 
@@ -471,6 +475,7 @@ msgstr "{colLabel}{rowLabel} પર કાળો પ્રદેશ"
 msgid "Block {name}"
 msgstr "{name}ને બ્લૉક કરો"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocked by"
@@ -481,6 +486,7 @@ msgstr "દ્વારા અવરોધિત"
 msgid "Blocked navigation to untrusted link"
 msgstr "વિશ્વાસપાત્ર નથી તેવી લિંક પર નેવિગેશન અવરોધિત કર્યું"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocks"
 msgstr "અવરોધે છે"
@@ -575,6 +581,10 @@ msgstr "બદલ્યું"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Changed {field}"
 msgstr "{field} બદલ્યું"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Changed class"
+msgstr "વર્ગ બદલાયો"
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -1030,6 +1040,7 @@ msgstr "ડ્રો સ્વીકારાયો"
 msgid "Draw offered — waiting for {opponentName}"
 msgstr "ડ્રોની ઓફર કરી — {opponentName}ની રાહ જોઈ રહ્યા છીએ"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicates"
 msgstr "ડુપ્લિકેટ"
@@ -1472,6 +1483,7 @@ msgstr "લાઇટ"
 msgid "Link"
 msgstr "લિંક"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "લિંક્સ"
@@ -1594,10 +1606,6 @@ msgstr "વધુ વિકલ્પો"
 msgid "Moved"
 msgstr "ખસેડ્યું"
 
-#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-msgid "Moved {field}"
-msgstr "{field} ખસેડ્યું"
-
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -1662,6 +1670,10 @@ msgstr "આગલો મહિનો"
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Next year"
 msgstr "આગલું વર્ષ"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "No"
+msgstr "ના"
 
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
@@ -1885,7 +1897,6 @@ msgstr "માલિક"
 msgid "Parent"
 msgstr "પેરન્ટ"
 
-#: src/features/go/components/chat-message-list.tsx
 #: src/features/go/index.tsx
 #: src/features/go/index.tsx
 msgid "Pass"
@@ -2024,6 +2035,7 @@ msgstr "લોગિન પર રિડાયરેક્ટ થઈ રહ્�
 msgid "Reduce interest"
 msgstr "રસ ઘટાડો"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Relates"
 msgstr "સંબંધિત"
@@ -2571,6 +2583,10 @@ msgstr "ઘણી બધી વિનંતીઓ"
 msgid "Top"
 msgstr "શ્રેષ્ઠ"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Top level"
+msgstr "ટોચ સ્તર"
+
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "Travelling"
 msgstr "મુસાફરી કરી રહ્યું છે"
@@ -2632,6 +2648,11 @@ msgid "United States"
 msgstr "યુનાઇટેડ સ્ટેટ્સ"
 
 #: ../../../lib/web/src/components/audit-timeline.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
@@ -2766,13 +2787,21 @@ msgstr "{colLabel}{rowLabel} પર સફેદ પ્રદેશ"
 msgid "Year"
 msgstr "વર્ષ"
 
-#: src/features/go/components/chat-message-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Yes"
+msgstr "હા"
+
+#: src/features/go/components/move-line.tsx
 msgid "You"
 msgstr "તમે"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."
 msgstr "તમારી પાસે આ વિભાગની ઍક્સેસ નથી."
+
+#: src/features/go/components/move-line.tsx
+msgid "You passed"
+msgstr "તમે પાસ કર્યું"
 
 #: src/features/go/index.tsx
 msgid "You resigned — {opponentName} wins"

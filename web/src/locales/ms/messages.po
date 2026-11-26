@@ -114,6 +114,10 @@ msgstr "{name} menolak seri"
 msgid "{name} offered a draw"
 msgstr "{name} menawarkan seri"
 
+#: src/features/go/components/move-line.tsx
+msgid "{name} passed"
+msgstr "{name} melepaskan giliran"
+
 #: src/features/go/components/chat-message-list.tsx
 msgid "{name} resigned"
 msgstr "{name} mengaku kalah"
@@ -159,7 +163,7 @@ msgstr "Papan Go {size}×{size}, giliran anda. Gunakan kekunci anak panah untuk 
 msgid "{size}×{size} Go board, your turn. Use arrow keys to navigate and Enter or Space to place a white stone."
 msgstr "Papan Go {size}×{size}, giliran anda. Gunakan kekunci anak panah untuk menavigasi dan Enter atau Space untuk meletakkan batu putih."
 
-#: src/features/go/components/chat-message-list.tsx
+#: src/features/go/components/move-line.tsx
 msgid "{subject} played <0>{moveLabel}</0>"
 msgstr "{subject} bermain <0>{moveLabel}</0>"
 
@@ -471,6 +475,7 @@ msgstr "Wilayah hitam di {colLabel}{rowLabel}"
 msgid "Block {name}"
 msgstr "Sekat {name}"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocked by"
@@ -481,6 +486,7 @@ msgstr "Disekat oleh"
 msgid "Blocked navigation to untrusted link"
 msgstr "Navigasi ke pautan tidak dipercayai disekat"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocks"
 msgstr "Sekat"
@@ -575,6 +581,10 @@ msgstr "Diubah"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Changed {field}"
 msgstr "{field} diubah"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Changed class"
+msgstr "Kelas ditukar"
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -1030,6 +1040,7 @@ msgstr "Seri dipersetujui"
 msgid "Draw offered — waiting for {opponentName}"
 msgstr "Seri ditawarkan — menunggu {opponentName}"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicates"
 msgstr "Pendua"
@@ -1472,6 +1483,7 @@ msgstr "Terang"
 msgid "Link"
 msgstr "Pautan"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "Pautan"
@@ -1594,10 +1606,6 @@ msgstr "Lagi pilihan"
 msgid "Moved"
 msgstr "Dipindahkan"
 
-#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-msgid "Moved {field}"
-msgstr "{field} dipindahkan"
-
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -1662,6 +1670,10 @@ msgstr "Bulan hadapan"
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Next year"
 msgstr "Tahun hadapan"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "No"
+msgstr "Tidak"
 
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
@@ -1885,7 +1897,6 @@ msgstr "Pemilik"
 msgid "Parent"
 msgstr "Induk"
 
-#: src/features/go/components/chat-message-list.tsx
 #: src/features/go/index.tsx
 #: src/features/go/index.tsx
 msgid "Pass"
@@ -2024,6 +2035,7 @@ msgstr "Melencongkan ke log masuk."
 msgid "Reduce interest"
 msgstr "Kurangkan minat"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Relates"
 msgstr "Berkaitan"
@@ -2571,6 +2583,10 @@ msgstr "Terlalu banyak permintaan"
 msgid "Top"
 msgstr "Teratas"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Top level"
+msgstr "Aras atas"
+
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "Travelling"
 msgstr "Sedang dalam perjalanan"
@@ -2632,6 +2648,11 @@ msgid "United States"
 msgstr "Amerika Syarikat"
 
 #: ../../../lib/web/src/components/audit-timeline.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
@@ -2766,13 +2787,21 @@ msgstr "Wilayah putih di {colLabel}{rowLabel}"
 msgid "Year"
 msgstr "Tahun"
 
-#: src/features/go/components/chat-message-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Yes"
+msgstr "Ya"
+
+#: src/features/go/components/move-line.tsx
 msgid "You"
 msgstr "Anda"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."
 msgstr "Anda tidak mempunyai akses kepada bahagian ini."
+
+#: src/features/go/components/move-line.tsx
+msgid "You passed"
+msgstr "Anda melepaskan giliran"
 
 #: src/features/go/index.tsx
 msgid "You resigned — {opponentName} wins"

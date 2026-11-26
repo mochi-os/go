@@ -114,6 +114,10 @@ msgstr "{name} האָט אָפּגעזאָגט דעם גלײַך"
 msgid "{name} offered a draw"
 msgstr "{name} האָט פֿאָרגעלייגט אַ גלײַך"
 
+#: src/features/go/components/move-line.tsx
+msgid "{name} passed"
+msgstr "{name} האָט געפּאַסט"
+
 #: src/features/go/components/chat-message-list.tsx
 msgid "{name} resigned"
 msgstr "{name} האָט זיך אונטערגעגעבן"
@@ -159,7 +163,7 @@ msgstr "{size}×{size} Go־ברעט, אײַער ריי. ניצט פֿײַל־ט�
 msgid "{size}×{size} Go board, your turn. Use arrow keys to navigate and Enter or Space to place a white stone."
 msgstr "{size}×{size} Go־ברעט, אײַער ריי. ניצט פֿײַל־טאַסטן צו נאַווי און Enter אָדער Space צו לייגן אַ ווײַסן שטיין."
 
-#: src/features/go/components/chat-message-list.tsx
+#: src/features/go/components/move-line.tsx
 msgid "{subject} played <0>{moveLabel}</0>"
 msgstr "{subject} האָט געשפּילט <0>{moveLabel}</0>"
 
@@ -471,6 +475,7 @@ msgstr "שוואַרץ טעריטאָריע בײַ {colLabel}{rowLabel}"
 msgid "Block {name}"
 msgstr "בלאָקיר {name}"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocked by"
@@ -481,6 +486,7 @@ msgstr "געבלאָקירט פֿון"
 msgid "Blocked navigation to untrusted link"
 msgstr "געבלאָקירט נאַוויגאַציע צו אומגעטרויטן לינק"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocks"
 msgstr "בלאָקירט"
@@ -575,6 +581,10 @@ msgstr "געענדערט"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Changed {field}"
 msgstr "געענדערט {field}"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Changed class"
+msgstr "קלאַס געביטן"
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -1030,6 +1040,7 @@ msgstr "תּיקו אָפּגעמאַכט"
 msgid "Draw offered — waiting for {opponentName}"
 msgstr "תּיקו פֿאָרגעלייגט — וואַרט אויף {opponentName}"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicates"
 msgstr "טאָפּלען"
@@ -1472,6 +1483,7 @@ msgstr "ליכטיק"
 msgid "Link"
 msgstr "לינק"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "לינקס"
@@ -1594,10 +1606,6 @@ msgstr "מער אָפּציעס"
 msgid "Moved"
 msgstr "אַריבערגעפֿירט"
 
-#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-msgid "Moved {field}"
-msgstr "אַריבערגעפֿירט {field}"
-
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -1662,6 +1670,10 @@ msgstr "קומענדיקער חודש"
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Next year"
 msgstr "קומענדיקער יאָר"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "No"
+msgstr "ניין"
 
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
@@ -1885,7 +1897,6 @@ msgstr "אייגנטימער"
 msgid "Parent"
 msgstr "עלטער"
 
-#: src/features/go/components/chat-message-list.tsx
 #: src/features/go/index.tsx
 #: src/features/go/index.tsx
 msgid "Pass"
@@ -2024,6 +2035,7 @@ msgstr "רעדירעקטירן צו לאָגן."
 msgid "Reduce interest"
 msgstr "פֿאַרמינער אינטערעס"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Relates"
 msgstr "פֿאַרבונדן"
@@ -2571,6 +2583,10 @@ msgstr "צו פֿיל בקשות"
 msgid "Top"
 msgstr "בעסטע"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Top level"
+msgstr "אויבער־ניוואָ"
+
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "Travelling"
 msgstr "רײַזנדיק"
@@ -2632,6 +2648,11 @@ msgid "United States"
 msgstr "פֿאַראייניקטע שטאַטן"
 
 #: ../../../lib/web/src/components/audit-timeline.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
@@ -2766,13 +2787,21 @@ msgstr "ווײַסער טעריטאָריע אויף {colLabel}{rowLabel}"
 msgid "Year"
 msgstr "יאָר"
 
-#: src/features/go/components/chat-message-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Yes"
+msgstr "יאָ"
+
+#: src/features/go/components/move-line.tsx
 msgid "You"
 msgstr "איר"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."
 msgstr "איר האָט נישט קיין צוטריט צו דעם אָפּטייל."
+
+#: src/features/go/components/move-line.tsx
+msgid "You passed"
+msgstr "איר האָט געפּאַסט"
 
 #: src/features/go/index.tsx
 msgid "You resigned — {opponentName} wins"

@@ -114,6 +114,10 @@ msgstr "{name} சமநிலையை மறுத்தார்"
 msgid "{name} offered a draw"
 msgstr "{name} சமநிலையை முன்மொழிந்தார்"
 
+#: src/features/go/components/move-line.tsx
+msgid "{name} passed"
+msgstr "{name} தவிர்த்தார்"
+
 #: src/features/go/components/chat-message-list.tsx
 msgid "{name} resigned"
 msgstr "{name} விட்டுக்கொடுத்தார்"
@@ -159,7 +163,7 @@ msgstr "{size}×{size} Go பலகை, உங்கள் முறை. வழ�
 msgid "{size}×{size} Go board, your turn. Use arrow keys to navigate and Enter or Space to place a white stone."
 msgstr "{size}×{size} Go பலகை, உங்கள் முறை. வழிசெலுத்த அம்புக்குறி விசைகளையும் வெள்ளைக் கல் வைக்க Enter அல்லது Space ஐயும் பயன்படுத்தவும்."
 
-#: src/features/go/components/chat-message-list.tsx
+#: src/features/go/components/move-line.tsx
 msgid "{subject} played <0>{moveLabel}</0>"
 msgstr "{subject} <0>{moveLabel}</0> விளையாடினார்"
 
@@ -471,6 +475,7 @@ msgstr "{colLabel}{rowLabel} இல் கருப்புப் பகுத�
 msgid "Block {name}"
 msgstr "{name} ஐத் தடு"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocked by"
@@ -481,6 +486,7 @@ msgstr "தடுக்கப்பட்டது"
 msgid "Blocked navigation to untrusted link"
 msgstr "நம்பகமற்ற இணைப்புக்கு வழிசெலுத்தல் தடுக்கப்பட்டது"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocks"
 msgstr "தடுக்கிறது"
@@ -575,6 +581,10 @@ msgstr "மாற்றப்பட்டது"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Changed {field}"
 msgstr "{field} மாற்றப்பட்டது"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Changed class"
+msgstr "வகுப்பு மாற்றப்பட்டது"
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -1030,6 +1040,7 @@ msgstr "சமநிலை ஏற்கப்பட்டது"
 msgid "Draw offered — waiting for {opponentName}"
 msgstr "சமநிலை வழங்கப்பட்டது — {opponentName}-க்காக காத்திருக்கிறது"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicates"
 msgstr "நகலெடுக்கிறது"
@@ -1472,6 +1483,7 @@ msgstr "லைட்"
 msgid "Link"
 msgstr "இணைப்பு"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "இணைப்புகள்"
@@ -1594,10 +1606,6 @@ msgstr "மேலும் விருப்பங்கள்"
 msgid "Moved"
 msgstr "நகர்த்தப்பட்டது"
 
-#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-msgid "Moved {field}"
-msgstr "{field} நகர்த்தப்பட்டது"
-
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -1662,6 +1670,10 @@ msgstr "அடுத்த மாதம்"
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Next year"
 msgstr "அடுத்த ஆண்டு"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "No"
+msgstr "இல்லை"
 
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 msgid "No {parentClassNames} to add to"
@@ -1885,7 +1897,6 @@ msgstr "உரிமையாளர்"
 msgid "Parent"
 msgstr "பெற்றோர்"
 
-#: src/features/go/components/chat-message-list.tsx
 #: src/features/go/index.tsx
 #: src/features/go/index.tsx
 msgid "Pass"
@@ -2024,6 +2035,7 @@ msgstr "உள்நுழைவுக்கு redirect ஆகிறது."
 msgid "Reduce interest"
 msgstr "ஆர்வத்தைக் குறைக்கவும்"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Relates"
 msgstr "தொடர்புடையது"
@@ -2571,6 +2583,10 @@ msgstr "மிக அதிகமான கோரிக்கைகள்"
 msgid "Top"
 msgstr "சிறந்தவை"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Top level"
+msgstr "உச்ச நிலை"
+
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "Travelling"
 msgstr "பயணிக்கிறது"
@@ -2632,6 +2648,11 @@ msgid "United States"
 msgstr "ஐக்கிய அமெரிக்கா"
 
 #: ../../../lib/web/src/components/audit-timeline.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
@@ -2766,13 +2787,21 @@ msgstr "{colLabel}{rowLabel} இல் வெள்ளைப் பகுதி"
 msgid "Year"
 msgstr "ஆண்டு"
 
-#: src/features/go/components/chat-message-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Yes"
+msgstr "ஆம்"
+
+#: src/features/go/components/move-line.tsx
 msgid "You"
 msgstr "நீங்கள்"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."
 msgstr "இந்தப் பிரிவுக்கான அணுகல் உங்களுக்கு இல்லை."
+
+#: src/features/go/components/move-line.tsx
+msgid "You passed"
+msgstr "நீங்கள் தவிர்த்தீர்கள்"
 
 #: src/features/go/index.tsx
 msgid "You resigned — {opponentName} wins"
