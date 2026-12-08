@@ -14,7 +14,9 @@ vi.mock(
 )
 
 const GAME = '0193a1b2c3d4e5f60718293a4b5c6d7e'
-const REFUSED = ['../delete', 'a/b', '.', '..', '']
+// Core keeps an encoded slash inside its segment, so only the dot segments
+// and the empty id are refused.
+const REFUSED = ['.', '..', '']
 
 describe('game endpoints', () => {
   const builders = {
@@ -34,4 +36,14 @@ describe('game endpoints', () => {
     const [build] = entry
     for (const id of REFUSED) expect(() => build(id)).toThrow()
   })
+
+  it.each(Object.entries(builders))(
+    '%s keeps a climb in an id inside the one segment',
+    (_, entry) => {
+      const [build, expected] = entry
+      expect(build('../delete')).toBe(
+        expected.replace(`/${GAME}/`, '/..%2Fdelete/')
+      )
+    }
+  )
 })
