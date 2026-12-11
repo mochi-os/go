@@ -15,11 +15,11 @@ const endpoints = {
     move: (gameId: string) => path`/${gameId}/-/move`,
     pass: (gameId: string) => path`/${gameId}/-/pass`,
     resign: (gameId: string) => path`/${gameId}/-/resign`,
-    drawOffer: (gameId: string) => path`/${gameId}/-/draw-offer`,
-    drawAccept: (gameId: string) => path`/${gameId}/-/draw-accept`,
-    drawDecline: (gameId: string) => path`/${gameId}/-/draw-decline`,
-    scoreAccept: (gameId: string) => path`/${gameId}/-/score-accept`,
-    scoreResume: (gameId: string) => path`/${gameId}/-/score-resume`,
+    drawOffer: (gameId: string) => path`/${gameId}/-/draw/offer`,
+    drawAccept: (gameId: string) => path`/${gameId}/-/draw/accept`,
+    drawDecline: (gameId: string) => path`/${gameId}/-/draw/decline`,
+    scoreAccept: (gameId: string) => path`/${gameId}/-/score/accept`,
+    scoreResume: (gameId: string) => path`/${gameId}/-/score/resume`,
     delete: (gameId: string) => path`/${gameId}/-/delete`,
     // A player's avatar or style, through the game it is bound to.
     asset: (gameId: string, user: string, slot: 'avatar' | 'style') =>
