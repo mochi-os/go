@@ -7,6 +7,13 @@ export function getOpponentName(game: Game, myIdentity: string): string {
   return game.identity === myIdentity ? game.opponent_name : game.identity_name
 }
 
+// A game in 'scoring' is waiting for both players to agree the count, or to
+// play on. Listing it as completed told a player it was over while the board
+// still asked them for an answer. The stats page counts by the same rule.
+export function isLiveStatus(status: string): boolean {
+  return status === 'active' || status === 'scoring'
+}
+
 export interface Game {
   id: string
   identity: string

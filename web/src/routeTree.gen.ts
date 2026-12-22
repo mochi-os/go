@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated/index'
 import { Route as AuthenticatedGameIdRouteImport } from './routes/_authenticated/$gameId'
+import { Route as AuthenticatedStatsRouteImport } from './routes/_authenticated/stats'
 
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
@@ -27,30 +28,39 @@ const AuthenticatedGameIdRoute = AuthenticatedGameIdRouteImport.update({
   path: '/$gameId',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedStatsRoute = AuthenticatedStatsRouteImport.update({
+  id: '/stats',
+  path: '/stats',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AuthenticatedIndexRoute
   '/$gameId': typeof AuthenticatedGameIdRoute
+  '/stats': typeof AuthenticatedStatsRoute
 }
 export interface FileRoutesByTo {
   '/$gameId': typeof AuthenticatedGameIdRoute
+  '/stats': typeof AuthenticatedStatsRoute
   '/': typeof AuthenticatedIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/_authenticated/$gameId': typeof AuthenticatedGameIdRoute
+  '/_authenticated/stats': typeof AuthenticatedStatsRoute
   '/_authenticated/': typeof AuthenticatedIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/$gameId'
+  fullPaths: '/' | '/$gameId' | '/stats'
   fileRoutesByTo: FileRoutesByTo
-  to: '/$gameId' | '/'
+  to: '/$gameId' | '/stats' | '/'
   id:
     | '__root__'
     | '/_authenticated'
     | '/_authenticated/$gameId'
+    | '/_authenticated/stats'
     | '/_authenticated/'
   fileRoutesById: FileRoutesById
 }
@@ -81,16 +91,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedGameIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/stats': {
+      id: '/_authenticated/stats'
+      path: '/stats'
+      fullPath: '/stats'
+      preLoaderRoute: typeof AuthenticatedStatsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedGameIdRoute: typeof AuthenticatedGameIdRoute
+  AuthenticatedStatsRoute: typeof AuthenticatedStatsRoute
   AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedGameIdRoute: AuthenticatedGameIdRoute,
+  AuthenticatedStatsRoute: AuthenticatedStatsRoute,
   AuthenticatedIndexRoute: AuthenticatedIndexRoute,
 }
 

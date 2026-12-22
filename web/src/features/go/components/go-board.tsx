@@ -44,6 +44,11 @@ interface GoBoardProps {
   gameStatus: string
   onMove: (row: number, col: number) => void
   lastMove?: [number, number] | null
+  /**
+   * An earlier position of an ended game. Its territory is not the result,
+   * so the overlay is left off.
+   */
+  replaying?: boolean
 }
 
 export function GoBoard({
@@ -54,6 +59,7 @@ export function GoBoard({
   gameStatus,
   onMove,
   lastMove,
+  replaying = false,
 }: GoBoardProps) {
   const { t } = useLingui()
   const [hoverPos, setHoverPos] = useState<[number, number] | null>(null)
@@ -72,9 +78,10 @@ export function GoBoard({
   // is not terminal, but it is the state in which the count is being agreed,
   // so the overlay is what the players are looking at when they decide.
   const isFinished =
-    gameStatus === 'finished' ||
-    gameStatus === 'draw' ||
-    gameStatus === 'scoring'
+    !replaying &&
+    (gameStatus === 'finished' ||
+      gameStatus === 'draw' ||
+      gameStatus === 'scoring')
   const starPoints = STAR_POINTS[size] ?? []
 
   const territoryMap = useMemo(

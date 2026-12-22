@@ -22,7 +22,9 @@ import {
   GameResignDialog,
   GameDeleteDialog,
   GamePlaceholderPage,
+  GameReplayControls,
   useGameChatMessages,
+  useGameReplay,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
@@ -43,8 +45,10 @@ import {
   Play,
 } from 'lucide-react'
 import endpoints from '@/api/endpoints'
+import { isLiveStatus } from '@/api/games'
 import { GoGame } from '@/lib/go-engine'
 import { lastStone } from '@/lib/move-record'
+import { replayPositions } from '@/lib/replay'
 import { useSidebarContext } from '@/context/sidebar-context'
 import { setLastGame } from '@/hooks/useGameStorage'
 import { useGameWebsocket } from '@/hooks/useGameWebsocket'
@@ -140,6 +144,18 @@ export function GoGameView() {
     if (goGame.getStone(last.row, last.col) !== last.color) return null
     return [last.row, last.col]
   }, [game?.sgf, goGame])
+
+  // Only an ended game steps back: on a live one, or one being scored, an
+  // earlier position would look playable and is not.
+  const positions = useMemo(
+    () =>
+      game && !isLiveStatus(game.status)
+        ? replayPositions(game.board_size, game.sgf, game.fen)
+        : [],
+    [game]
+  )
+  const replay = useGameReplay(positions.length)
+  const shown = replay.atEnd ? null : positions[replay.index]
 
   const myColor: 'b' | 'w' =
     game && myIdentity ? (game.black === myIdentity ? 'b' : 'w') : 'b'
@@ -659,15 +675,26 @@ export function GoGameView() {
                   style={{ containerType: 'size' }}
                 >
                   <GoBoard
-                    fen={game.fen}
-                    previousFen={game.previous_fen}
+                    fen={shown?.fen ?? game.fen}
+                    previousFen={shown ? shown.previousFen : game.previous_fen}
                     myColor={myColor}
                     isMyTurn={isMyTurn}
                     gameStatus={game.status}
                     onMove={handleMove}
-                    lastMove={lastMove}
+                    lastMove={shown ? shown.lastMove : lastMove}
+                    replaying={shown !== null}
                   />
                 </div>
+                <GameReplayControls
+                  className='mt-2 shrink-0'
+                  replay={replay}
+                  labels={{
+                    first: t`First move`,
+                    back: t`Previous move`,
+                    forward: t`Next move`,
+                    last: t`Last move`,
+                  }}
+                />
               </>
             ) : null}
           </div>

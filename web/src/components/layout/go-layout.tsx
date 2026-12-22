@@ -6,15 +6,11 @@ import { useCallback, useMemo } from 'react'
 import { Outlet } from '@tanstack/react-router'
 import { useLingui } from '@lingui/react/macro'
 import { GameRouteLayout, useAuthStore } from '@mochi/web'
-import { getOpponentName, type Game } from '@/api/games'
+import { getOpponentName, isLiveStatus, type Game } from '@/api/games'
 import { useGamesQuery } from '@/hooks/useGames'
 import { NewGame } from '@/features/go/components/new-game'
 
-// A game in 'scoring' is waiting for both players to agree the count, or to
-// play on. Listing it as completed told a player it was over while the board
-// still asked them for an answer.
-const isLive = (game: Game) =>
-  game.status === 'active' || game.status === 'scoring'
+const isLive = (game: Game) => isLiveStatus(game.status)
 
 export function GoLayout() {
   const { t } = useLingui()
@@ -58,6 +54,7 @@ export function GoLayout() {
         active: t`Active games`,
         completed: t`Completed`,
         newGame: t`New game`,
+        stats: t`Statistics`,
       }}
       newGameDialog={<NewGame />}
     >
