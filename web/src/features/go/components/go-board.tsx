@@ -2,10 +2,11 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // This file is part of Mochi, licensed under the GNU AGPL v3 with the
 // Mochi Application Interface Exception - see license.txt and license-exception.md.
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useMemo, useRef, useState } from 'react'
 import { useLingui } from '@lingui/react/macro'
 import { cn } from '@mochi/web'
 import { GoGame } from '@/lib/go-engine'
+import { pressPoint, type ShownStone } from '@/lib/tap-to-place'
 
 // Standard star points (hoshi) for each board size
 const STAR_POINTS: Record<number, [number, number][]> = {
@@ -65,6 +66,10 @@ export function GoBoard({
   const [hoverPos, setHoverPos] = useState<[number, number] | null>(null)
   const [keyboardPos, setKeyboardPos] = useState<[number, number] | null>(null)
   const [isBoardFocused, setIsBoardFocused] = useState(false)
+  const [shownStone, setShownStone] = useState<ShownStone | null>(null)
+  // What the last press was made with. Read from pointerdown, since a click
+  // does not say in every browser.
+  const pointerRef = useRef('mouse')
 
   const game = useMemo(
     () => new GoGame(undefined, fen, previousFen ?? undefined),
@@ -99,8 +104,32 @@ export function GoBoard({
     [game, isActive, isMyTurn, onMove]
   )
 
+  const handlePress = useCallback(
+    (row: number, col: number) => {
+      if (
+        !isActive ||
+        !isMyTurn ||
+        game.getStone(row, col) !== '.' ||
+        !game.isLegal(row, col)
+      ) {
+        setShownStone(null)
+        return
+      }
+      const point = { row, col, fen }
+      if (pressPoint(shownStone, point, pointerRef.current) === 'play') {
+        setShownStone(null)
+        handleClick(row, col)
+      } else {
+        setShownStone(point)
+      }
+    },
+    [game, fen, isActive, isMyTurn, shownStone, handleClick]
+  )
+
   const handleMouseEnter = useCallback(
     (row: number, col: number) => {
+      // A tap sends mouse events too, and would leave a hover stone behind.
+      if (pointerRef.current !== 'mouse') return
       if (!isActive || !isMyTurn) return
       if (game.getStone(row, col) !== '.') return
       setHoverPos([row, col])
@@ -117,6 +146,7 @@ export function GoBoard({
     (e: React.KeyboardEvent<SVGSVGElement>) => {
       const center = Math.floor(size / 2)
       const [kr, kc] = keyboardPos ?? [center, center]
+      setIsBoardFocused(true)
 
       switch (e.key) {
         case 'ArrowUp':
@@ -180,7 +210,10 @@ export function GoBoard({
         role='application'
         aria-label={boardDescription}
         tabIndex={0}
-        onFocus={() => {
+        onFocus={(e) => {
+          // Not from a tap or a click: the keyboard cursor would sit in the
+          // middle of the board beside the point that was pressed.
+          if (!e.currentTarget.matches(':focus-visible')) return
           setIsBoardFocused(true)
           if (!keyboardPos)
             setKeyboardPos([Math.floor(size / 2), Math.floor(size / 2)])
@@ -189,6 +222,16 @@ export function GoBoard({
           setIsBoardFocused(false)
         }}
         onKeyDown={handleKeyDown}
+        onPointerDown={(e) => {
+          pointerRef.current = e.pointerType || 'mouse'
+          if (pointerRef.current !== 'mouse') {
+            setHoverPos(null)
+            setIsBoardFocused(false)
+          }
+        }}
+        onPointerMove={(e) => {
+          if (e.pointerType === 'mouse') pointerRef.current = 'mouse'
+        }}
       >
         {/* Board background with wood grain effect */}
         <rect
@@ -308,6 +351,13 @@ export function GoBoard({
             const canPlace =
               isActive && isMyTurn && stone === '.' && game.isLegal(row, col)
 
+            const isShown =
+              canPlace &&
+              shownStone !== null &&
+              shownStone.row === row &&
+              shownStone.col === col &&
+              shownStone.fen === fen
+
             const colLabel = letters[col]
             const rowLabel = String(size - row)
             const territoryOwner = territoryMap?.[row]?.[col] ?? null
@@ -320,9 +370,11 @@ export function GoBoard({
                     ? t`Black territory at ${colLabel}${rowLabel}`
                     : territoryOwner === 'W'
                       ? t`White territory at ${colLabel}${rowLabel}`
-                      : canPlace
-                        ? t`Empty intersection ${colLabel}${rowLabel}, click or press Enter to place`
-                        : t`Empty intersection ${colLabel}${rowLabel}`
+                      : isShown
+                        ? t`Stone shown at ${colLabel}${rowLabel}, tap again to place`
+                        : canPlace
+                          ? t`Empty intersection ${colLabel}${rowLabel}, click or press Enter to place`
+                          : t`Empty intersection ${colLabel}${rowLabel}`
 
             return (
               <g
@@ -338,7 +390,7 @@ export function GoBoard({
                   height={cellPx}
                   fill='transparent'
                   className={cn(canPlace && 'cursor-pointer')}
-                  onClick={() => handleClick(row, col)}
+                  onClick={() => handlePress(row, col)}
                   onMouseEnter={() => handleMouseEnter(row, col)}
                   onMouseLeave={handleMouseLeave}
                 />
@@ -426,6 +478,32 @@ export function GoBoard({
                     pointerEvents='none'
                     aria-hidden='true'
                   />
+                )}
+
+                {/* The stone a tap has shown, waiting for the second tap. Ringed,
+                    so it does not pass for one already played. */}
+                {isShown && (
+                  <g pointerEvents='none' aria-hidden='true'>
+                    <circle
+                      cx={cx}
+                      cy={cy}
+                      r={stoneRadius}
+                      fill={
+                        myColor === 'b'
+                          ? 'var(--go-stone-b)'
+                          : 'var(--go-stone-w)'
+                      }
+                      opacity={0.6}
+                    />
+                    <circle
+                      cx={cx}
+                      cy={cy}
+                      r={stoneRadius * 1.25}
+                      fill='none'
+                      stroke='var(--primary)'
+                      strokeWidth={cellPx * 0.1}
+                    />
+                  </g>
                 )}
 
                 {/* Territory marker (finished games only) */}
