@@ -53,6 +53,11 @@ msgstr "[נישט געשטעלט]"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {# טעקע געענדערט} other {# טעקעס געענדערט}}"
 
+#. placeholder {0}: moveList.length
+#: src/features/go/index.tsx
+msgid "{0, plural, one {# move} other {# moves}}"
+msgstr ""
+
 #. placeholder {0}: visible.length
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 msgid "{0, plural, one {# result} other {# results}}"
@@ -119,10 +124,6 @@ msgstr "{name} האָט אָפּגעזאָגט דעם גלײַך"
 msgid "{name} offered a draw"
 msgstr "{name} האָט פֿאָרגעלייגט אַ גלײַך"
 
-#: src/features/go/components/move-line.tsx
-msgid "{name} passed"
-msgstr "{name} האָט געפּאַסט"
-
 #: src/features/go/components/chat-message-list.tsx
 msgid "{name} resigned"
 msgstr "{name} האָט זיך אונטערגעגעבן"
@@ -167,10 +168,6 @@ msgstr "{size}×{size} Go־ברעט, אײַער ריי. ניצט פֿײַל־ט�
 #: src/features/go/components/go-board.tsx
 msgid "{size}×{size} Go board, your turn. Use arrow keys to navigate and Enter or Space to place a white stone."
 msgstr "{size}×{size} Go־ברעט, אײַער ריי. ניצט פֿײַל־טאַסטן צו נאַווי און Enter אָדער Space צו לייגן אַ ווײַסן שטיין."
-
-#: src/features/go/components/move-line.tsx
-msgid "{subject} played <0>{moveLabel}</0>"
-msgstr "{subject} האָט געשפּילט <0>{moveLabel}</0>"
 
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
 msgid "{topicLabel} moved to the {categoryLabel} category"
@@ -1042,8 +1039,8 @@ msgid "Draw agreed"
 msgstr "תּיקו אָפּגעמאַכט"
 
 #: src/features/go/index.tsx
-msgid "Draw offered — waiting for {opponentName}"
-msgstr "תּיקו פֿאָרגעלייגט — וואַרט אויף {opponentName}"
+msgid "Draw offered"
+msgstr ""
 
 #: src/features/go/stats.tsx
 msgid "Drawn"
@@ -1964,6 +1961,8 @@ msgstr "עלטער"
 
 #: src/features/go/index.tsx
 #: src/features/go/index.tsx
+#: src/features/go/index.tsx
+#: src/features/go/index.tsx
 msgid "Pass"
 msgstr "פּאַס"
 
@@ -2654,6 +2653,10 @@ msgstr "דאָס וועט אויף שטענדיק אויסמעקן דעם שפּ
 msgid "Thursday"
 msgstr "דאָנערשטיק"
 
+#: src/features/go/index.tsx
+msgid "Time used"
+msgstr ""
+
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "To"
 msgstr "צו"
@@ -2900,17 +2903,13 @@ msgstr "יאָר"
 msgid "Yes"
 msgstr "יאָ"
 
-#: src/features/go/components/move-line.tsx
+#: src/features/go/index.tsx
 msgid "You"
 msgstr "איר"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."
 msgstr "איר האָט נישט קיין צוטריט צו דעם אָפּטייל."
-
-#: src/features/go/components/move-line.tsx
-msgid "You passed"
-msgstr "איר האָט געפּאַסט"
 
 #: src/features/go/index.tsx
 msgid "You resigned — {opponentName} wins"

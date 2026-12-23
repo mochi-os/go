@@ -53,6 +53,11 @@ msgstr "[تنظیم نشده]"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {# فایل تغییر کرد} other {# فایل تغییر کرد}}"
 
+#. placeholder {0}: moveList.length
+#: src/features/go/index.tsx
+msgid "{0, plural, one {# move} other {# moves}}"
+msgstr ""
+
 #. placeholder {0}: visible.length
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 msgid "{0, plural, one {# result} other {# results}}"
@@ -119,10 +124,6 @@ msgstr "{name} تساوی را رد کرد"
 msgid "{name} offered a draw"
 msgstr "{name} پیشنهاد تساوی داد"
 
-#: src/features/go/components/move-line.tsx
-msgid "{name} passed"
-msgstr "{name} نوبت خود را رد کرد"
-
 #: src/features/go/components/chat-message-list.tsx
 msgid "{name} resigned"
 msgstr "{name} تسلیم شد"
@@ -167,10 +168,6 @@ msgstr "تخته Go {size}×{size}، نوبت شما. از کلیدهای جهت
 #: src/features/go/components/go-board.tsx
 msgid "{size}×{size} Go board, your turn. Use arrow keys to navigate and Enter or Space to place a white stone."
 msgstr "تخته Go {size}×{size}، نوبت شما. از کلیدهای جهت‌نما برای حرکت و از Enter یا Space برای قرار دادن سنگ سفید استفاده کنید."
-
-#: src/features/go/components/move-line.tsx
-msgid "{subject} played <0>{moveLabel}</0>"
-msgstr "{subject} حرکت <0>{moveLabel}</0> را انجام داد"
 
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
 msgid "{topicLabel} moved to the {categoryLabel} category"
@@ -1042,8 +1039,8 @@ msgid "Draw agreed"
 msgstr "تساوی پذیرفته شد"
 
 #: src/features/go/index.tsx
-msgid "Draw offered — waiting for {opponentName}"
-msgstr "پیشنهاد تساوی داده شد — در انتظار {opponentName}"
+msgid "Draw offered"
+msgstr ""
 
 #: src/features/go/stats.tsx
 msgid "Drawn"
@@ -1964,6 +1961,8 @@ msgstr "والد"
 
 #: src/features/go/index.tsx
 #: src/features/go/index.tsx
+#: src/features/go/index.tsx
+#: src/features/go/index.tsx
 msgid "Pass"
 msgstr "رد کردن"
 
@@ -2654,6 +2653,10 @@ msgstr "این کار بازی و گفتگوی آن را برای همیشه ح�
 msgid "Thursday"
 msgstr "پنجشنبه"
 
+#: src/features/go/index.tsx
+msgid "Time used"
+msgstr ""
+
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "To"
 msgstr "به"
@@ -2900,17 +2903,13 @@ msgstr "سال"
 msgid "Yes"
 msgstr "بله"
 
-#: src/features/go/components/move-line.tsx
+#: src/features/go/index.tsx
 msgid "You"
 msgstr "شما"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."
 msgstr "شما به این بخش دسترسی ندارید."
-
-#: src/features/go/components/move-line.tsx
-msgid "You passed"
-msgstr "نوبت خود را رد کردید"
 
 #: src/features/go/index.tsx
 msgid "You resigned — {opponentName} wins"

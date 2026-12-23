@@ -53,6 +53,11 @@ msgstr "[ei asetettu]"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {# tiedosto muutettu} other {# tiedostoa muutettu}}"
 
+#. placeholder {0}: moveList.length
+#: src/features/go/index.tsx
+msgid "{0, plural, one {# move} other {# moves}}"
+msgstr ""
+
 #. placeholder {0}: visible.length
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 msgid "{0, plural, one {# result} other {# results}}"
@@ -119,10 +124,6 @@ msgstr "{name} hylkäsi tasapelin"
 msgid "{name} offered a draw"
 msgstr "{name} tarjosi tasapeliä"
 
-#: src/features/go/components/move-line.tsx
-msgid "{name} passed"
-msgstr "{name} passasi"
-
 #: src/features/go/components/chat-message-list.tsx
 msgid "{name} resigned"
 msgstr "{name} luovutti"
@@ -167,10 +168,6 @@ msgstr "{size}×{size} Go-lauta, sinun vuorosi. Liiku nuolinäppäimillä ja pai
 #: src/features/go/components/go-board.tsx
 msgid "{size}×{size} Go board, your turn. Use arrow keys to navigate and Enter or Space to place a white stone."
 msgstr "{size}×{size} Go-lauta, sinun vuorosi. Liiku nuolinäppäimillä ja paina Enter tai välilyönti asettaaksesi valkoisen kiven."
-
-#: src/features/go/components/move-line.tsx
-msgid "{subject} played <0>{moveLabel}</0>"
-msgstr "{subject} pelasi <0>{moveLabel}</0>"
 
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
 msgid "{topicLabel} moved to the {categoryLabel} category"
@@ -1042,8 +1039,8 @@ msgid "Draw agreed"
 msgstr "Tasapeli sovittu"
 
 #: src/features/go/index.tsx
-msgid "Draw offered — waiting for {opponentName}"
-msgstr "Tasapeliä tarjottu — odotetaan pelaajaa {opponentName}"
+msgid "Draw offered"
+msgstr ""
 
 #: src/features/go/stats.tsx
 msgid "Drawn"
@@ -1964,6 +1961,8 @@ msgstr "Yläkohde"
 
 #: src/features/go/index.tsx
 #: src/features/go/index.tsx
+#: src/features/go/index.tsx
+#: src/features/go/index.tsx
 msgid "Pass"
 msgstr "Passaa"
 
@@ -2654,6 +2653,10 @@ msgstr "Tämä poistaa pelin ja sen keskustelun pysyvästi. Tätä ei voi peruut
 msgid "Thursday"
 msgstr "Torstai"
 
+#: src/features/go/index.tsx
+msgid "Time used"
+msgstr ""
+
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "To"
 msgstr "Määränpää"
@@ -2900,17 +2903,13 @@ msgstr "Vuosi"
 msgid "Yes"
 msgstr "Kyllä"
 
-#: src/features/go/components/move-line.tsx
+#: src/features/go/index.tsx
 msgid "You"
 msgstr "Sinä"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."
 msgstr "Sinulla ei ole pääsyä tähän osioon."
-
-#: src/features/go/components/move-line.tsx
-msgid "You passed"
-msgstr "Passasit"
 
 #: src/features/go/index.tsx
 msgid "You resigned — {opponentName} wins"

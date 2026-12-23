@@ -4,16 +4,24 @@
 // Mochi Application Interface Exception - see license.txt and license-exception.md.
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useNavigate, useParams } from '@tanstack/react-router'
+import { plural } from '@lingui/core/macro'
 import { Trans, useLingui } from '@lingui/react/macro'
 import {
   useAuthStore,
   usePageTitle,
   Main,
   GeneralError,
-  GameHeader,
-  GameHeaderStat,
-  GameHeaderStoneDot,
+  Button,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
   ConfirmDialog,
+  GameBoardFrame,
+  GameHeaderStoneDot,
+  GameMoveList,
+  GamePlayerBar,
+  GameStatusPanel,
   IconButton,
   getErrorMessage,
   toast,
@@ -25,29 +33,30 @@ import {
   GameReplayControls,
   useGameChatMessages,
   useGameReplay,
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
+  useLoadAllPages,
+  useNow,
+  formatTimeUsed,
+  timeUsed,
   useFormat,
   getAppPath,
   openGame,
   tryPath,
 } from '@mochi/web'
 import {
-  MoreHorizontal,
   Trash2,
   Flag,
   Handshake,
   RotateCcw,
   SkipForward,
   MessageCircle,
+  MoreHorizontal,
   Play,
+  Timer,
 } from 'lucide-react'
 import endpoints from '@/api/endpoints'
 import { isLiveStatus } from '@/api/games'
 import { GoGame } from '@/lib/go-engine'
-import { lastStone } from '@/lib/move-record'
+import { lastStone, moveCoordinates } from '@/lib/move-record'
 import { replayPositions } from '@/lib/replay'
 import { useSidebarContext } from '@/context/sidebar-context'
 import { setLastGame } from '@/hooks/useGameStorage'
@@ -86,8 +95,11 @@ export function GoGameView() {
   const [showDeleteDialog, setShowDeleteDialog] = useState(false)
   const [showPassDialog, setShowPassDialog] = useState(false)
   const [showMobileChat, setShowMobileChat] = useState(false)
-  const { identity: currentUserIdentity, initialize: initializeAuth } =
-    useAuthStore()
+  const {
+    identity: currentUserIdentity,
+    name: myName,
+    initialize: initializeAuth,
+  } = useAuthStore()
 
   useEffect(() => {
     initializeAuth()
@@ -188,6 +200,52 @@ export function GoGameView() {
     enabled: !gameDetailError,
   })
   const chatMessages = useGameChatMessages(messagesQuery.data?.pages)
+
+  // Every move in the record, live games included, for the move list. The
+  // replay above is only built once the game has ended.
+  const moveList = useMemo(
+    () => (game ? moveCoordinates(game.sgf, game.board_size) : []),
+    [game]
+  )
+
+  // The position on the board, which during a replay is an earlier one, and
+  // the stones each side has taken in it.
+  const shownFen = shown?.fen ?? game?.fen ?? ''
+  const shownCaptures = useMemo(
+    () => (shownFen ? new GoGame(undefined, shownFen).captures : null),
+    [shownFen]
+  )
+
+  // Time used comes from when each move was made, so it waits for every page
+  // of the activity. Shown before then it would undercount.
+  const opponentId = game
+    ? game.identity === myIdentity
+      ? game.opponent
+      : game.identity
+    : ''
+  const live = game?.status === 'active'
+  const timesComplete = useLoadAllPages(messagesQuery, Boolean(game))
+  const now = useNow(live)
+  const used = useMemo(() => {
+    if (!game || !timesComplete) return null
+    const stamps = chatMessages
+      .filter((m) => m.type === 'move')
+      .map((m) => ({ member: m.member, created: m.created }))
+    return timeUsed(
+      stamps,
+      game.created,
+      live ? { toMove: isMyTurn ? myIdentity : opponentId, now } : undefined
+    )
+  }, [
+    game,
+    timesComplete,
+    chatMessages,
+    live,
+    isMyTurn,
+    myIdentity,
+    opponentId,
+    now,
+  ])
 
   // Send message
   const sendMessageMutation = useSendMessageMutation({
@@ -488,6 +546,232 @@ export function GoGameView() {
         ) ?? null)
       : null
 
+  // An asset of one of the two players, through this app's own game-bound
+  // route (see opponentAssetUrl).
+  const playerAssetUrl = (player: string, asset: 'avatar' | 'style') =>
+    player && selectedGameId
+      ? (tryPath(
+          () =>
+            getAppPath() + endpoints.game.asset(selectedGameId, player, asset)
+        ) ?? null)
+      : null
+
+  const opponentColor = myColor === 'b' ? 'white' : 'black'
+  const ownColor = myColor === 'b' ? 'black' : 'white'
+  const colorName = (color: 'black' | 'white') =>
+    color === 'black' ? t`Black` : t`White`
+  const clockOf = (player: string, running: boolean) =>
+    used
+      ? {
+          value: formatTimeUsed(used[player] ?? 0),
+          label: t`Time used`,
+          running,
+        }
+      : null
+  // The stones a player took in the position shown, in the colour taken.
+  // Nothing until the first capture.
+  const capturesOf = (color: 'black' | 'white') => {
+    const count = shownCaptures
+      ? color === 'black'
+        ? shownCaptures.black
+        : shownCaptures.white
+      : 0
+    return count > 0 ? (
+      <span className='flex items-center gap-1'>
+        <span className='sr-only'>
+          {color === 'black' ? t`Black captures:` : t`White captures:`}
+        </span>
+        <GameHeaderStoneDot color={color === 'black' ? 'white' : 'black'} />
+        <span className='font-semibold tabular-nums'>
+          {formatNumber(count)}
+        </span>
+      </span>
+    ) : null
+  }
+
+  const topRow = game ? (
+    <GamePlayerBar
+      name={opponentName}
+      avatarName={opponentName}
+      avatarUrl={opponentAssetUrl('avatar')}
+      avatarStyleUrl={opponentAssetUrl('style')}
+      color={opponentColor}
+      colorLabel={colorName(opponentColor)}
+      captures={capturesOf(opponentColor)}
+      clock={clockOf(opponentId, live && !isMyTurn)}
+      actions={
+        <IconButton
+          variant='ghost'
+          className='lg:hidden'
+          onClick={() => setShowMobileChat(true)}
+          label={t`Open chat panel`}
+        >
+          <MessageCircle className='size-4' />
+        </IconButton>
+      }
+    />
+  ) : null
+
+  const bottomRow = game ? (
+    <GamePlayerBar
+      name={t`You`}
+      avatarName={myName}
+      avatarUrl={playerAssetUrl(myIdentity, 'avatar')}
+      avatarStyleUrl={playerAssetUrl(myIdentity, 'style')}
+      color={ownColor}
+      colorLabel={colorName(ownColor)}
+      captures={capturesOf(ownColor)}
+      clock={clockOf(myIdentity, live && isMyTurn)}
+    />
+  ) : null
+
+  // Play time runs from the start to now on a live game, and to the last
+  // change on an ended one, which is when it ended.
+  const playTime = game ? (live ? now : game.updated) - game.created : 0
+
+  const statusPanel = {
+    status:
+      game && live && game.draw_offer && game.draw_offer === myIdentity ? (
+        <>
+          {headline}
+          <span className='text-muted-foreground font-normal'>
+            {' · '}
+            {t`Draw offered`}
+          </span>
+        </>
+      ) : (
+        headline
+      ),
+    // The board size, which the sidebar title also gives, then the play time
+    // and the moves.
+    meta: game ? (
+      <>
+        {`${game.board_size}×${game.board_size}`}
+        {' · '}
+        <Timer className='size-3.5' aria-hidden='true' />
+        {formatTimeUsed(playTime)}
+        {' · '}
+        {plural(moveList.length, { one: '# move', other: '# moves' })}
+      </>
+    ) : undefined,
+    menu:
+      game && live ? (
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <IconButton variant='ghost' label={t`Open game actions`}>
+              <MoreHorizontal className='size-4' />
+            </IconButton>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align='end' className='w-48'>
+            {!game.draw_offer && (
+              <DropdownMenuItem
+                onSelect={handleDrawOffer}
+                disabled={drawOfferMutation.isPending}
+              >
+                <Handshake className='size-4' />
+                <Trans>Offer draw</Trans>
+              </DropdownMenuItem>
+            )}
+            <DropdownMenuItem onSelect={() => setShowResignDialog(true)}>
+              <Flag className='size-4' />
+              <Trans>Resign</Trans>
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      ) : undefined,
+    banner: !game ? undefined : game.status === 'scoring' ? (
+      game.scoring === myIdentity ? (
+        <p className='text-muted-foreground text-sm'>
+          <Trans>Score accepted — waiting for {opponentName}</Trans>
+        </p>
+      ) : (
+        <ScoringBanner
+          black={game.score_black ?? 0}
+          white={game.score_white ?? 0}
+          waiting={Boolean(game.scoring)}
+          onAccept={handleScoreAccept}
+          onResume={handleScoreResume}
+          isAccepting={scoreAcceptMutation.isPending}
+          isResuming={scoreResumeMutation.isPending}
+        />
+      )
+    ) : // Only while the game is on: resigning leaves the offer set on the
+    // server, and an ended game showed it, with Accept and Decline the server
+    // then refused.
+    live && game.draw_offer && game.draw_offer !== myIdentity ? (
+      <DrawOfferBanner
+        opponentName={opponentName}
+        onAccept={handleDrawAccept}
+        onDecline={handleDrawDecline}
+        isAccepting={drawAcceptMutation.isPending}
+        isDeclining={drawDeclineMutation.isPending}
+      />
+    ) : undefined,
+    // While the score is being agreed the game is neither playable nor over:
+    // the server refuses resign and draw, and rematch and delete belong to a
+    // finished game. The player still deciding has both actions in the
+    // banner. The one who already accepted has none there, so Resume play is
+    // their way back: without it an opponent who never answers leaves them a
+    // game they can neither finish nor leave.
+    actions: !game ? undefined : live ? (
+      isMyTurn ? (
+        <Button
+          variant='outline'
+          size='sm'
+          onClick={() => setShowPassDialog(true)}
+          disabled={passMutation.isPending}
+        >
+          <SkipForward className='size-4' />
+          <Trans>Pass</Trans>
+        </Button>
+      ) : undefined
+    ) : game.status === 'scoring' ? (
+      game.scoring === myIdentity ? (
+        <Button
+          variant='outline'
+          size='sm'
+          onClick={handleScoreResume}
+          disabled={scoreResumeMutation.isPending}
+        >
+          <Play className='size-4' />
+          <Trans>Resume play</Trans>
+        </Button>
+      ) : undefined
+    ) : (
+      <>
+        <Button
+          variant='outline'
+          size='sm'
+          onClick={handleRematch}
+          disabled={rematchMutation.isPending}
+        >
+          <RotateCcw className='size-4' />
+          <Trans>Rematch</Trans>
+        </Button>
+        <Button
+          variant='outline'
+          size='sm'
+          onClick={() => setShowDeleteDialog(true)}
+        >
+          <Trash2 className='size-4' />
+          <Trans>Delete game</Trans>
+        </Button>
+      </>
+    ),
+    controls:
+      replay.lastIndex > 0 ? (
+        <GameReplayControls
+          replay={replay}
+          labels={{
+            first: t`First move`,
+            back: t`Previous move`,
+            forward: t`Next move`,
+            last: t`Last move`,
+          }}
+        />
+      ) : undefined,
+  }
+
   return (
     <>
       <div className='flex h-full flex-col overflow-hidden'>
@@ -505,195 +789,34 @@ export function GoGameView() {
               />
             ) : game && goGame ? (
               <>
-                <div className='shrink-0'>
-                  <GameHeader
-                    variant='strip'
-                    myTurn={game.status === 'active' ? isMyTurn : undefined}
-                    title={
-                      game.board_size === 19
-                        ? opponentName
-                        : `${opponentName} (${game.board_size}×${game.board_size})`
-                    }
-                    opponentName={opponentName}
-                    opponentAvatarUrl={opponentAssetUrl('avatar')}
-                    opponentStyleUrl={opponentAssetUrl('style')}
-                    status={headline}
-                    stats={
-                      <>
-                        <GameHeaderStat
-                          icon={
-                            <GameHeaderStoneDot
-                              color={myColor === 'b' ? 'black' : 'white'}
-                            />
-                          }
-                          label={myColor === 'b' ? t`Black` : t`White`}
-                        />
-                        {game.status === 'active' && (
-                          <>
-                            <GameHeaderStat
-                              icon={<GameHeaderStoneDot color='black' />}
-                              value={game.captures_black}
-                              srLabel={t`Black captures:`}
-                            />
-                            <GameHeaderStat
-                              icon={<GameHeaderStoneDot color='white' />}
-                              value={game.captures_white}
-                              srLabel={t`White captures:`}
-                            />
-                          </>
-                        )}
-                      </>
-                    }
-                    actions={
-                      <>
-                        <IconButton
-                          variant='ghost'
-                          className='lg:hidden'
-                          onClick={() => setShowMobileChat(true)}
-                          label={t`Open chat panel`}
-                        >
-                          <MessageCircle className='size-4' />
-                        </IconButton>
-                        {/* While the score is being agreed the game is neither
-                            playable nor over: the server refuses resign and
-                            draw, and rematch and delete belong to a finished
-                            game. The player still deciding has both actions
-                            in the banner. The one who already accepted has
-                            none there, so the menu is their way back: without
-                            it an opponent who never answers leaves them a
-                            game they can neither finish nor leave. */}
-                        {(game.status !== 'scoring' ||
-                          game.scoring === myIdentity) && (
-                          <DropdownMenu>
-                            <DropdownMenuTrigger asChild>
-                              <IconButton
-                                variant='ghost'
-                                label={t`Open game actions`}
-                              >
-                                <MoreHorizontal className='size-4' />
-                              </IconButton>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent align='end' className='w-48'>
-                              {game.status === 'active' ? (
-                                <>
-                                  {isMyTurn && (
-                                    <DropdownMenuItem
-                                      onClick={() => setShowPassDialog(true)}
-                                      disabled={passMutation.isPending}
-                                    >
-                                      <SkipForward className='me-2 size-4' />{' '}
-                                      <Trans>Pass</Trans>
-                                    </DropdownMenuItem>
-                                  )}
-                                  {!game.draw_offer && (
-                                    <DropdownMenuItem
-                                      onClick={handleDrawOffer}
-                                      disabled={drawOfferMutation.isPending}
-                                    >
-                                      <Handshake className='me-2 size-4' />{' '}
-                                      <Trans>Offer draw</Trans>
-                                    </DropdownMenuItem>
-                                  )}
-                                  <DropdownMenuItem
-                                    onClick={() => setShowResignDialog(true)}
-                                  >
-                                    <Flag className='me-2 size-4' />{' '}
-                                    <Trans>Resign</Trans>
-                                  </DropdownMenuItem>
-                                </>
-                              ) : game.status === 'scoring' ? (
-                                <DropdownMenuItem
-                                  onClick={handleScoreResume}
-                                  disabled={scoreResumeMutation.isPending}
-                                >
-                                  <Play className='me-2 size-4' />{' '}
-                                  <Trans>Resume play</Trans>
-                                </DropdownMenuItem>
-                              ) : (
-                                <>
-                                  <DropdownMenuItem
-                                    onClick={handleRematch}
-                                    disabled={rematchMutation.isPending}
-                                  >
-                                    <RotateCcw className='me-2 size-4' />{' '}
-                                    <Trans>Rematch</Trans>
-                                  </DropdownMenuItem>
-                                  <DropdownMenuItem
-                                    onClick={() => setShowDeleteDialog(true)}
-                                  >
-                                    <Trash2 className='me-2 size-4' />{' '}
-                                    <Trans>Delete game</Trans>
-                                  </DropdownMenuItem>
-                                </>
-                              )}
-                            </DropdownMenuContent>
-                          </DropdownMenu>
-                        )}
-                      </>
-                    }
-                    banner={
-                      game.status === 'scoring' ? (
-                        game.scoring === myIdentity ? (
-                          <p className='text-muted-foreground text-sm'>
-                            <Trans>
-                              Score accepted — waiting for {opponentName}
-                            </Trans>
-                          </p>
-                        ) : (
-                          <ScoringBanner
-                            black={game.score_black ?? 0}
-                            white={game.score_white ?? 0}
-                            waiting={Boolean(game.scoring)}
-                            onAccept={handleScoreAccept}
-                            onResume={handleScoreResume}
-                            isAccepting={scoreAcceptMutation.isPending}
-                            isResuming={scoreResumeMutation.isPending}
-                          />
-                        )
-                      ) : game.draw_offer ? (
-                        game.draw_offer === myIdentity ? (
-                          <p className='text-muted-foreground text-sm'>
-                            <Trans>
-                              Draw offered — waiting for {opponentName}
-                            </Trans>
-                          </p>
-                        ) : (
-                          <DrawOfferBanner
-                            opponentName={opponentName}
-                            onAccept={handleDrawAccept}
-                            onDecline={handleDrawDecline}
-                            isAccepting={drawAcceptMutation.isPending}
-                            isDeclining={drawDeclineMutation.isPending}
-                          />
-                        )
-                      ) : undefined
-                    }
-                  />
-                </div>
                 <div
-                  className='mt-3 min-h-0 flex-1'
+                  className='min-h-0 flex-1 pt-3'
                   style={{ containerType: 'size' }}
                 >
-                  <GoBoard
-                    fen={shown?.fen ?? game.fen}
-                    previousFen={shown ? shown.previousFen : game.previous_fen}
-                    myColor={myColor}
-                    isMyTurn={isMyTurn}
-                    gameStatus={game.status}
-                    onMove={handleMove}
-                    lastMove={shown ? shown.lastMove : lastMove}
-                    replaying={shown !== null}
+                  <GameBoardFrame
+                    top={topRow}
+                    board={
+                      <GoBoard
+                        fen={shownFen}
+                        previousFen={
+                          shown ? shown.previousFen : game.previous_fen
+                        }
+                        myColor={myColor}
+                        isMyTurn={isMyTurn}
+                        gameStatus={game.status}
+                        onMove={handleMove}
+                        lastMove={shown ? shown.lastMove : lastMove}
+                        replaying={shown !== null}
+                      />
+                    }
+                    bottom={bottomRow}
                   />
                 </div>
-                <GameReplayControls
-                  className='mt-2 shrink-0'
-                  replay={replay}
-                  labels={{
-                    first: t`First move`,
-                    back: t`Previous move`,
-                    forward: t`Next move`,
-                    last: t`Last move`,
-                  }}
+                {/* Narrow views have no side column: the state of play, the
+                    actions and the replay bar sit under the board. */}
+                <GameStatusPanel
+                  className='shrink-0 px-0 pb-0 lg:hidden'
+                  {...statusPanel}
                 />
               </>
             ) : null}
@@ -702,6 +825,40 @@ export function GoGameView() {
           {/* Right: Chat sidebar, plus the mobile sheet through its portal */}
           <GameChatPanels
             sidebarClassName='hidden lg:flex w-72 xl:w-80'
+            sidebarAside={
+              game ? (
+                <GameStatusPanel
+                  {...statusPanel}
+                  moves={
+                    <GameMoveList
+                      className='min-h-0'
+                      moves={moveList.map((move) => move ?? t`Pass`)}
+                      current={
+                        positions.length ? replay.index : moveList.length
+                      }
+                      onSelect={positions.length ? replay.goTo : undefined}
+                    />
+                  }
+                />
+              ) : undefined
+            }
+            sheetAside={
+              moveList.length > 0 ? (
+                <GameMoveList
+                  moves={moveList.map((move) => move ?? t`Pass`)}
+                  current={positions.length ? replay.index : moveList.length}
+                  // The sheet covers the board, so picking a move closes it.
+                  onSelect={
+                    positions.length
+                      ? (position) => {
+                          replay.goTo(position)
+                          setShowMobileChat(false)
+                        }
+                      : undefined
+                  }
+                />
+              ) : undefined
+            }
             title={<Trans>Chat</Trans>}
             messageList={
               <ChatMessageList

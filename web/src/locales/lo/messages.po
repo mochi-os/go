@@ -53,6 +53,11 @@ msgstr "[ບໍ່ໄດ້ຕັ້ງຄ່າ]"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {ປ່ຽນແປງ # ໄຟລ໌} other {ປ່ຽນແປງ # ໄຟລ໌}}"
 
+#. placeholder {0}: moveList.length
+#: src/features/go/index.tsx
+msgid "{0, plural, one {# move} other {# moves}}"
+msgstr ""
+
 #. placeholder {0}: visible.length
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 msgid "{0, plural, one {# result} other {# results}}"
@@ -119,10 +124,6 @@ msgstr "{name} ປະຕິເສດການເສມີ"
 msgid "{name} offered a draw"
 msgstr "{name} ສະເໜີເສມີ"
 
-#: src/features/go/components/move-line.tsx
-msgid "{name} passed"
-msgstr "{name} ຜ່ານ"
-
 #: src/features/go/components/chat-message-list.tsx
 msgid "{name} resigned"
 msgstr "{name} ຍອມແພ້"
@@ -167,10 +168,6 @@ msgstr "ກະດານ Go {size}×{size}, ເທື່ອຂອງທ່ານ.
 #: src/features/go/components/go-board.tsx
 msgid "{size}×{size} Go board, your turn. Use arrow keys to navigate and Enter or Space to place a white stone."
 msgstr "ກະດານ Go {size}×{size}, ເທື່ອຂອງທ່ານ. ໃຊ້ປຸ່ມລູກສອນເພື່ອນຳທາງແລະ Enter ຫຼື Space ເພື່ອວາງຫີນຂາວ."
-
-#: src/features/go/components/move-line.tsx
-msgid "{subject} played <0>{moveLabel}</0>"
-msgstr "{subject} ຫຼິ້ນ <0>{moveLabel}</0>"
 
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
 msgid "{topicLabel} moved to the {categoryLabel} category"
@@ -1042,8 +1039,8 @@ msgid "Draw agreed"
 msgstr "ຕົກລົງເສມີກັນ"
 
 #: src/features/go/index.tsx
-msgid "Draw offered — waiting for {opponentName}"
-msgstr "ສະເໜີສະເໝີ — ກຳລັງລໍຖ້າ {opponentName}"
+msgid "Draw offered"
+msgstr ""
 
 #: src/features/go/stats.tsx
 msgid "Drawn"
@@ -1964,6 +1961,8 @@ msgstr "ແມ່"
 
 #: src/features/go/index.tsx
 #: src/features/go/index.tsx
+#: src/features/go/index.tsx
+#: src/features/go/index.tsx
 msgid "Pass"
 msgstr "ຜ່ານ"
 
@@ -2654,6 +2653,10 @@ msgstr "ການດຳເນີນການນີ້ຈະລົບເກມ �
 msgid "Thursday"
 msgstr "ວັນພະຫັດ"
 
+#: src/features/go/index.tsx
+msgid "Time used"
+msgstr ""
+
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "To"
 msgstr "ໄປ"
@@ -2900,17 +2903,13 @@ msgstr "ປີ"
 msgid "Yes"
 msgstr "ແມ່ນ"
 
-#: src/features/go/components/move-line.tsx
+#: src/features/go/index.tsx
 msgid "You"
 msgstr "ທ່ານ"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."
 msgstr "ທ່ານບໍ່ມີສິດເຂົ້າເຖິງພາກສ່ວນນີ້."
-
-#: src/features/go/components/move-line.tsx
-msgid "You passed"
-msgstr "ທ່ານຜ່ານ"
 
 #: src/features/go/index.tsx
 msgid "You resigned — {opponentName} wins"

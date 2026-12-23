@@ -53,6 +53,11 @@ msgstr "[არ არის მითითებული]"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {შეიცვალა # ფაილი} other {შეიცვალა # ფაილი}}"
 
+#. placeholder {0}: moveList.length
+#: src/features/go/index.tsx
+msgid "{0, plural, one {# move} other {# moves}}"
+msgstr ""
+
 #. placeholder {0}: visible.length
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 msgid "{0, plural, one {# result} other {# results}}"
@@ -119,10 +124,6 @@ msgstr "{name}-მა ფრე უარყო"
 msgid "{name} offered a draw"
 msgstr "{name}-მა ფრე შესთავაზა"
 
-#: src/features/go/components/move-line.tsx
-msgid "{name} passed"
-msgstr "{name}-მა გამოტოვა სვლა"
-
 #: src/features/go/components/chat-message-list.tsx
 msgid "{name} resigned"
 msgstr "{name}-მა დანებდა"
@@ -167,10 +168,6 @@ msgstr "{size}×{size} Go დაფა, თქვენი სვლაა. ნ�
 #: src/features/go/components/go-board.tsx
 msgid "{size}×{size} Go board, your turn. Use arrow keys to navigate and Enter or Space to place a white stone."
 msgstr "{size}×{size} Go დაფა, თქვენი რიგია. გამოიყენეთ ისრის კლავიშები ნავიგაციისთვის და Enter ან Space შავი ქვის დასადებად."
-
-#: src/features/go/components/move-line.tsx
-msgid "{subject} played <0>{moveLabel}</0>"
-msgstr "{subject}-მა ითამაშა <0>{moveLabel}</0>"
 
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
 msgid "{topicLabel} moved to the {categoryLabel} category"
@@ -1042,8 +1039,8 @@ msgid "Draw agreed"
 msgstr "ფრე შეთანხმებულია"
 
 #: src/features/go/index.tsx
-msgid "Draw offered — waiting for {opponentName}"
-msgstr "შემოთავაზებულია ფრე — ველოდები {opponentName}-ს"
+msgid "Draw offered"
+msgstr ""
 
 #: src/features/go/stats.tsx
 msgid "Drawn"
@@ -1964,6 +1961,8 @@ msgstr "მშობელი"
 
 #: src/features/go/index.tsx
 #: src/features/go/index.tsx
+#: src/features/go/index.tsx
+#: src/features/go/index.tsx
 msgid "Pass"
 msgstr "გამოტოვება"
 
@@ -2654,6 +2653,10 @@ msgstr "ეს სამუდამოდ წაშლის თამაშს
 msgid "Thursday"
 msgstr "ხუთშაბათი"
 
+#: src/features/go/index.tsx
+msgid "Time used"
+msgstr ""
+
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "To"
 msgstr "სად"
@@ -2900,17 +2903,13 @@ msgstr "წელი"
 msgid "Yes"
 msgstr "დიახ"
 
-#: src/features/go/components/move-line.tsx
+#: src/features/go/index.tsx
 msgid "You"
 msgstr "თქვენ"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."
 msgstr "ამ განყოფილებაზე წვდომა არ გაქვთ."
-
-#: src/features/go/components/move-line.tsx
-msgid "You passed"
-msgstr "თქვენ გამოტოვეთ სვლა"
 
 #: src/features/go/index.tsx
 msgid "You resigned — {opponentName} wins"

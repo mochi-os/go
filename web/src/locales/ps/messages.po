@@ -53,6 +53,11 @@ msgstr "[نه دی ټاکل شوی]"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {# فایل بدل شو} other {# فایلونه بدل شول}}"
 
+#. placeholder {0}: moveList.length
+#: src/features/go/index.tsx
+msgid "{0, plural, one {# move} other {# moves}}"
+msgstr ""
+
 #. placeholder {0}: visible.length
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 msgid "{0, plural, one {# result} other {# results}}"
@@ -119,10 +124,6 @@ msgstr "{name} مساوي رد کړ"
 msgid "{name} offered a draw"
 msgstr "{name} د مساوي وړاندیز وکړ"
 
-#: src/features/go/components/move-line.tsx
-msgid "{name} passed"
-msgstr "{name} خپل وار تېر کړ"
-
 #: src/features/go/components/chat-message-list.tsx
 msgid "{name} resigned"
 msgstr "{name} ماتې ومنله"
@@ -167,10 +168,6 @@ msgstr "{size}×{size} د Go بورډ، ستاسو وار. د حرکت لپار�
 #: src/features/go/components/go-board.tsx
 msgid "{size}×{size} Go board, your turn. Use arrow keys to navigate and Enter or Space to place a white stone."
 msgstr "{size}×{size} د Go بورډ، ستاسو وار. د حرکت لپاره د تیر کیلۍ او د سپین تیږ ایښودلو لپاره Enter یا Space وکاروئ."
-
-#: src/features/go/components/move-line.tsx
-msgid "{subject} played <0>{moveLabel}</0>"
-msgstr "{subject} ولوبوله <0>{moveLabel}</0>"
 
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
 msgid "{topicLabel} moved to the {categoryLabel} category"
@@ -1042,8 +1039,8 @@ msgid "Draw agreed"
 msgstr "مساوي ومنل شو"
 
 #: src/features/go/index.tsx
-msgid "Draw offered — waiting for {opponentName}"
-msgstr "مساوي وړاندیز شو — د {opponentName} په تمه"
+msgid "Draw offered"
+msgstr ""
 
 #: src/features/go/stats.tsx
 msgid "Drawn"
@@ -1964,6 +1961,8 @@ msgstr "مور"
 
 #: src/features/go/index.tsx
 #: src/features/go/index.tsx
+#: src/features/go/index.tsx
+#: src/features/go/index.tsx
 msgid "Pass"
 msgstr "تېرول"
 
@@ -2654,6 +2653,10 @@ msgstr "دا به لوبه او د هغې چیټ د تل لپاره ړنګ کړ�
 msgid "Thursday"
 msgstr "پنجشنبه"
 
+#: src/features/go/index.tsx
+msgid "Time used"
+msgstr ""
+
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "To"
 msgstr "ته"
@@ -2900,17 +2903,13 @@ msgstr "کال"
 msgid "Yes"
 msgstr "هو"
 
-#: src/features/go/components/move-line.tsx
+#: src/features/go/index.tsx
 msgid "You"
 msgstr "تاسو"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."
 msgstr "تاسو دې برخې ته لاسرسی نه لرئ."
-
-#: src/features/go/components/move-line.tsx
-msgid "You passed"
-msgstr "تاسو خپل وار تېر کړ"
 
 #: src/features/go/index.tsx
 msgid "You resigned — {opponentName} wins"

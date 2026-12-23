@@ -53,6 +53,11 @@ msgstr "[ni nastavljeno]"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {# datoteka spremenjena} two {# datoteki spremenjeni} few {# datoteke spremenjene} other {# datotek spremenjenih}}"
 
+#. placeholder {0}: moveList.length
+#: src/features/go/index.tsx
+msgid "{0, plural, one {# move} other {# moves}}"
+msgstr ""
+
 #. placeholder {0}: visible.length
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 msgid "{0, plural, one {# result} other {# results}}"
@@ -119,10 +124,6 @@ msgstr "{name} je zavrnil remi"
 msgid "{name} offered a draw"
 msgstr "{name} je ponudil remi"
 
-#: src/features/go/components/move-line.tsx
-msgid "{name} passed"
-msgstr "{name} je preskočil potezo"
-
 #: src/features/go/components/chat-message-list.tsx
 msgid "{name} resigned"
 msgstr "{name} se je predal"
@@ -167,10 +168,6 @@ msgstr "Tabla Go {size}×{size}, tvoja poteza. Uporabi puščice za navigacijo i
 #: src/features/go/components/go-board.tsx
 msgid "{size}×{size} Go board, your turn. Use arrow keys to navigate and Enter or Space to place a white stone."
 msgstr "Tabla Go {size}×{size}, tvoja poteza. Uporabi puščice za navigacijo in Enter ali presledek za postavitev belega kamna."
-
-#: src/features/go/components/move-line.tsx
-msgid "{subject} played <0>{moveLabel}</0>"
-msgstr "{subject} je odigral <0>{moveLabel}</0>"
 
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
 msgid "{topicLabel} moved to the {categoryLabel} category"
@@ -1042,8 +1039,8 @@ msgid "Draw agreed"
 msgstr "Neodločeno sprejeto"
 
 #: src/features/go/index.tsx
-msgid "Draw offered — waiting for {opponentName}"
-msgstr "Ponujen remi — čakanje na {opponentName}"
+msgid "Draw offered"
+msgstr ""
 
 #: src/features/go/stats.tsx
 msgid "Drawn"
@@ -1964,6 +1961,8 @@ msgstr "Nadrejeno"
 
 #: src/features/go/index.tsx
 #: src/features/go/index.tsx
+#: src/features/go/index.tsx
+#: src/features/go/index.tsx
 msgid "Pass"
 msgstr "Preskoči"
 
@@ -2654,6 +2653,10 @@ msgstr "To bo trajno izbrisalo igro in njen klepet. Tega dejanja ni mogoče razv
 msgid "Thursday"
 msgstr "Četrtek"
 
+#: src/features/go/index.tsx
+msgid "Time used"
+msgstr ""
+
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "To"
 msgstr "Kam"
@@ -2900,17 +2903,13 @@ msgstr "Leto"
 msgid "Yes"
 msgstr "Da"
 
-#: src/features/go/components/move-line.tsx
+#: src/features/go/index.tsx
 msgid "You"
 msgstr "Ti"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."
 msgstr "Nimate dostopa do tega razdelka."
-
-#: src/features/go/components/move-line.tsx
-msgid "You passed"
-msgstr "Preskočili ste potezo"
 
 #: src/features/go/index.tsx
 msgid "You resigned — {opponentName} wins"

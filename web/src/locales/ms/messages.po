@@ -53,6 +53,11 @@ msgstr "[tidak ditetapkan]"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {# fail diubah} other {# fail diubah}}"
 
+#. placeholder {0}: moveList.length
+#: src/features/go/index.tsx
+msgid "{0, plural, one {# move} other {# moves}}"
+msgstr ""
+
 #. placeholder {0}: visible.length
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 msgid "{0, plural, one {# result} other {# results}}"
@@ -119,10 +124,6 @@ msgstr "{name} menolak seri"
 msgid "{name} offered a draw"
 msgstr "{name} menawarkan seri"
 
-#: src/features/go/components/move-line.tsx
-msgid "{name} passed"
-msgstr "{name} melepaskan giliran"
-
 #: src/features/go/components/chat-message-list.tsx
 msgid "{name} resigned"
 msgstr "{name} mengaku kalah"
@@ -167,10 +168,6 @@ msgstr "Papan Go {size}×{size}, giliran anda. Gunakan kekunci anak panah untuk 
 #: src/features/go/components/go-board.tsx
 msgid "{size}×{size} Go board, your turn. Use arrow keys to navigate and Enter or Space to place a white stone."
 msgstr "Papan Go {size}×{size}, giliran anda. Gunakan kekunci anak panah untuk menavigasi dan Enter atau Space untuk meletakkan batu putih."
-
-#: src/features/go/components/move-line.tsx
-msgid "{subject} played <0>{moveLabel}</0>"
-msgstr "{subject} bermain <0>{moveLabel}</0>"
 
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
 msgid "{topicLabel} moved to the {categoryLabel} category"
@@ -1042,8 +1039,8 @@ msgid "Draw agreed"
 msgstr "Seri dipersetujui"
 
 #: src/features/go/index.tsx
-msgid "Draw offered — waiting for {opponentName}"
-msgstr "Seri ditawarkan — menunggu {opponentName}"
+msgid "Draw offered"
+msgstr ""
 
 #: src/features/go/stats.tsx
 msgid "Drawn"
@@ -1964,6 +1961,8 @@ msgstr "Induk"
 
 #: src/features/go/index.tsx
 #: src/features/go/index.tsx
+#: src/features/go/index.tsx
+#: src/features/go/index.tsx
 msgid "Pass"
 msgstr "Lepas"
 
@@ -2654,6 +2653,10 @@ msgstr "Ini akan memadam permainan dan sembangnya secara kekal. Tindakan ini tid
 msgid "Thursday"
 msgstr "Khamis"
 
+#: src/features/go/index.tsx
+msgid "Time used"
+msgstr ""
+
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "To"
 msgstr "Ke"
@@ -2900,17 +2903,13 @@ msgstr "Tahun"
 msgid "Yes"
 msgstr "Ya"
 
-#: src/features/go/components/move-line.tsx
+#: src/features/go/index.tsx
 msgid "You"
 msgstr "Anda"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."
 msgstr "Anda tidak mempunyai akses kepada bahagian ini."
-
-#: src/features/go/components/move-line.tsx
-msgid "You passed"
-msgstr "Anda melepaskan giliran"
 
 #: src/features/go/index.tsx
 msgid "You resigned — {opponentName} wins"

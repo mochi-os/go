@@ -53,6 +53,11 @@ msgstr "[nesetat]"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {# fișier modificat} few {# fișiere modificate} other {# de fișiere modificate}}"
 
+#. placeholder {0}: moveList.length
+#: src/features/go/index.tsx
+msgid "{0, plural, one {# move} other {# moves}}"
+msgstr ""
+
 #. placeholder {0}: visible.length
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 msgid "{0, plural, one {# result} other {# results}}"
@@ -119,10 +124,6 @@ msgstr "{name} a refuzat remiza"
 msgid "{name} offered a draw"
 msgstr "{name} a oferit remiză"
 
-#: src/features/go/components/move-line.tsx
-msgid "{name} passed"
-msgstr "{name} a pasat"
-
 #: src/features/go/components/chat-message-list.tsx
 msgid "{name} resigned"
 msgstr "{name} a abandonat"
@@ -167,10 +168,6 @@ msgstr "Tablă Go {size}×{size}, e rândul tău. Folosește tastele săgeți pe
 #: src/features/go/components/go-board.tsx
 msgid "{size}×{size} Go board, your turn. Use arrow keys to navigate and Enter or Space to place a white stone."
 msgstr "Tablă Go {size}×{size}, e rândul tău. Folosește tastele săgeți pentru a naviga și Enter sau Space pentru a plasa o piatră albă."
-
-#: src/features/go/components/move-line.tsx
-msgid "{subject} played <0>{moveLabel}</0>"
-msgstr "{subject} a jucat <0>{moveLabel}</0>"
 
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
 msgid "{topicLabel} moved to the {categoryLabel} category"
@@ -1042,8 +1039,8 @@ msgid "Draw agreed"
 msgstr "Remiză acceptată"
 
 #: src/features/go/index.tsx
-msgid "Draw offered — waiting for {opponentName}"
-msgstr "Remiză oferită — se așteaptă {opponentName}"
+msgid "Draw offered"
+msgstr ""
 
 #: src/features/go/stats.tsx
 msgid "Drawn"
@@ -1964,6 +1961,8 @@ msgstr "Părinte"
 
 #: src/features/go/index.tsx
 #: src/features/go/index.tsx
+#: src/features/go/index.tsx
+#: src/features/go/index.tsx
 msgid "Pass"
 msgstr "Pasează"
 
@@ -2654,6 +2653,10 @@ msgstr "Aceasta va șterge definitiv jocul și discuția asociată. Această ac�
 msgid "Thursday"
 msgstr "Joi"
 
+#: src/features/go/index.tsx
+msgid "Time used"
+msgstr ""
+
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "To"
 msgstr "Spre"
@@ -2900,17 +2903,13 @@ msgstr "An"
 msgid "Yes"
 msgstr "Da"
 
-#: src/features/go/components/move-line.tsx
+#: src/features/go/index.tsx
 msgid "You"
 msgstr "Tu"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."
 msgstr "Nu aveți acces la această secțiune."
-
-#: src/features/go/components/move-line.tsx
-msgid "You passed"
-msgstr "Ai pasat"
 
 #: src/features/go/index.tsx
 msgid "You resigned — {opponentName} wins"

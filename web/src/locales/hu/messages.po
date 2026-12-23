@@ -53,6 +53,11 @@ msgstr "[nincs beállítva]"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {# fájl módosult} other {# fájl módosult}}"
 
+#. placeholder {0}: moveList.length
+#: src/features/go/index.tsx
+msgid "{0, plural, one {# move} other {# moves}}"
+msgstr ""
+
 #. placeholder {0}: visible.length
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 msgid "{0, plural, one {# result} other {# results}}"
@@ -119,10 +124,6 @@ msgstr "{name} elutasította a döntetlent"
 msgid "{name} offered a draw"
 msgstr "{name} döntetlent ajánlott"
 
-#: src/features/go/components/move-line.tsx
-msgid "{name} passed"
-msgstr "{name} passzolt"
-
 #: src/features/go/components/chat-message-list.tsx
 msgid "{name} resigned"
 msgstr "{name} feladta"
@@ -167,10 +168,6 @@ msgstr "{size}×{size}-es Go-tábla, te jössz. Használja a nyílbillentyűket 
 #: src/features/go/components/go-board.tsx
 msgid "{size}×{size} Go board, your turn. Use arrow keys to navigate and Enter or Space to place a white stone."
 msgstr "{size}×{size}-es Go-tábla, te jössz. Használja a nyílbillentyűket a navigáláshoz és az Entert vagy a szóközt fehér kő lerakásához."
-
-#: src/features/go/components/move-line.tsx
-msgid "{subject} played <0>{moveLabel}</0>"
-msgstr "{subject} lépett: <0>{moveLabel}</0>"
 
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
 msgid "{topicLabel} moved to the {categoryLabel} category"
@@ -1042,8 +1039,8 @@ msgid "Draw agreed"
 msgstr "Döntetlen elfogadva"
 
 #: src/features/go/index.tsx
-msgid "Draw offered — waiting for {opponentName}"
-msgstr "Döntetlent ajánlott — várakozás {opponentName} válaszára"
+msgid "Draw offered"
+msgstr ""
 
 #: src/features/go/stats.tsx
 msgid "Drawn"
@@ -1964,6 +1961,8 @@ msgstr "Szülő"
 
 #: src/features/go/index.tsx
 #: src/features/go/index.tsx
+#: src/features/go/index.tsx
+#: src/features/go/index.tsx
 msgid "Pass"
 msgstr "Passz"
 
@@ -2654,6 +2653,10 @@ msgstr "Ez véglegesen törli a játékot és a hozzá tartozó csevegést. Ez a
 msgid "Thursday"
 msgstr "Csütörtök"
 
+#: src/features/go/index.tsx
+msgid "Time used"
+msgstr ""
+
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "To"
 msgstr "Ide"
@@ -2900,17 +2903,13 @@ msgstr "Év"
 msgid "Yes"
 msgstr "Igen"
 
-#: src/features/go/components/move-line.tsx
+#: src/features/go/index.tsx
 msgid "You"
 msgstr "Ön"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."
 msgstr "Nincs hozzáférése ehhez a részhez."
-
-#: src/features/go/components/move-line.tsx
-msgid "You passed"
-msgstr "Ön passzolt"
 
 #: src/features/go/index.tsx
 msgid "You resigned — {opponentName} wins"

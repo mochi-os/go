@@ -53,6 +53,11 @@ msgstr "[тогтоогоогүй]"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {# файл өөрчлөгдсөн} other {# файл өөрчлөгдсөн}}"
 
+#. placeholder {0}: moveList.length
+#: src/features/go/index.tsx
+msgid "{0, plural, one {# move} other {# moves}}"
+msgstr ""
+
 #. placeholder {0}: visible.length
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 msgid "{0, plural, one {# result} other {# results}}"
@@ -119,10 +124,6 @@ msgstr "{name} тэнцэхээс татгалзсан"
 msgid "{name} offered a draw"
 msgstr "{name} тэнцэх санал тавьсан"
 
-#: src/features/go/components/move-line.tsx
-msgid "{name} passed"
-msgstr "{name} алгаслаа"
-
 #: src/features/go/components/chat-message-list.tsx
 msgid "{name} resigned"
 msgstr "{name} бууж өгсөн"
@@ -167,10 +168,6 @@ msgstr "{size}×{size} Go самбар, таны ээлж. Шилжихэд су
 #: src/features/go/components/go-board.tsx
 msgid "{size}×{size} Go board, your turn. Use arrow keys to navigate and Enter or Space to place a white stone."
 msgstr "{size}×{size} Go самбар, таны ээлж. Шилжихэд сум товчийг ашиглаад цагаан чулуу тавихад Enter эсвэл Зайны товчийг дар."
-
-#: src/features/go/components/move-line.tsx
-msgid "{subject} played <0>{moveLabel}</0>"
-msgstr "{subject} <0>{moveLabel}</0> нүүдэл хийлээ"
 
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
 msgid "{topicLabel} moved to the {categoryLabel} category"
@@ -1042,8 +1039,8 @@ msgid "Draw agreed"
 msgstr "Тэнцэхээр тохиролцов"
 
 #: src/features/go/index.tsx
-msgid "Draw offered — waiting for {opponentName}"
-msgstr "Тэнцэх санал болгосон — {opponentName}-г хүлээж байна"
+msgid "Draw offered"
+msgstr ""
 
 #: src/features/go/stats.tsx
 msgid "Drawn"
@@ -1964,6 +1961,8 @@ msgstr "Эх"
 
 #: src/features/go/index.tsx
 #: src/features/go/index.tsx
+#: src/features/go/index.tsx
+#: src/features/go/index.tsx
 msgid "Pass"
 msgstr "Алгасах"
 
@@ -2654,6 +2653,10 @@ msgstr "Энэ нь тоглоом болон түүний чатыг бүрмө
 msgid "Thursday"
 msgstr "Пүрэв гараг"
 
+#: src/features/go/index.tsx
+msgid "Time used"
+msgstr ""
+
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "To"
 msgstr "Хаашаа"
@@ -2900,17 +2903,13 @@ msgstr "Жил"
 msgid "Yes"
 msgstr "Тийм"
 
-#: src/features/go/components/move-line.tsx
+#: src/features/go/index.tsx
 msgid "You"
 msgstr "Та"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."
 msgstr "Та энэ хэсэгт хандах эрхгүй байна."
-
-#: src/features/go/components/move-line.tsx
-msgid "You passed"
-msgstr "Та алгаслаа"
 
 #: src/features/go/index.tsx
 msgid "You resigned — {opponentName} wins"

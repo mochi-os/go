@@ -53,6 +53,11 @@ msgstr "[nav iestatīts]"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, zero {mainīti # faili} one {mainīts # fails} other {mainīti # faili}}"
 
+#. placeholder {0}: moveList.length
+#: src/features/go/index.tsx
+msgid "{0, plural, one {# move} other {# moves}}"
+msgstr ""
+
 #. placeholder {0}: visible.length
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 msgid "{0, plural, one {# result} other {# results}}"
@@ -119,10 +124,6 @@ msgstr "{name} noraidīja neizšķirtu"
 msgid "{name} offered a draw"
 msgstr "{name} piedāvāja neizšķirtu"
 
-#: src/features/go/components/move-line.tsx
-msgid "{name} passed"
-msgstr "{name} izlaida gājienu"
-
 #: src/features/go/components/chat-message-list.tsx
 msgid "{name} resigned"
 msgstr "{name} padevās"
@@ -167,10 +168,6 @@ msgstr "{size}×{size} Go dēlis, jūsu kārta. Izmantojiet bulttaustiņus, lai 
 #: src/features/go/components/go-board.tsx
 msgid "{size}×{size} Go board, your turn. Use arrow keys to navigate and Enter or Space to place a white stone."
 msgstr "{size}×{size} Go dēlis, jūsu kārta. Izmantojiet bulttaustiņus, lai pārvietotos, un Enter vai atstarpi, lai novietotu baltu akmeni."
-
-#: src/features/go/components/move-line.tsx
-msgid "{subject} played <0>{moveLabel}</0>"
-msgstr "{subject} izdarīja gājienu <0>{moveLabel}</0>"
 
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
 msgid "{topicLabel} moved to the {categoryLabel} category"
@@ -1042,8 +1039,8 @@ msgid "Draw agreed"
 msgstr "Neizšķirts panākts"
 
 #: src/features/go/index.tsx
-msgid "Draw offered — waiting for {opponentName}"
-msgstr "Piedāvāts neizšķirts — gaida {opponentName}"
+msgid "Draw offered"
+msgstr ""
 
 #: src/features/go/stats.tsx
 msgid "Drawn"
@@ -1964,6 +1961,8 @@ msgstr "Vecāks"
 
 #: src/features/go/index.tsx
 #: src/features/go/index.tsx
+#: src/features/go/index.tsx
+#: src/features/go/index.tsx
 msgid "Pass"
 msgstr "Izlaist"
 
@@ -2654,6 +2653,10 @@ msgstr "Tas neatgriezeniski dzēsīs spēli un tās tērzēšanu. Šo darbību n
 msgid "Thursday"
 msgstr "Ceturtdiena"
 
+#: src/features/go/index.tsx
+msgid "Time used"
+msgstr ""
+
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "To"
 msgstr "Uz"
@@ -2900,17 +2903,13 @@ msgstr "Gads"
 msgid "Yes"
 msgstr "Jā"
 
-#: src/features/go/components/move-line.tsx
+#: src/features/go/index.tsx
 msgid "You"
 msgstr "Jūs"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."
 msgstr "Jums nav piekļuves šai sadaļai."
-
-#: src/features/go/components/move-line.tsx
-msgid "You passed"
-msgstr "Jūs izlaidāt gājienu"
 
 #: src/features/go/index.tsx
 msgid "You resigned — {opponentName} wins"

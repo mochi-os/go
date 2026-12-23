@@ -53,6 +53,11 @@ msgstr "[neuvedeno]"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {# soubor změněn} few {# soubory změněny} many {# souboru změněno} other {# souborů změněno}}"
 
+#. placeholder {0}: moveList.length
+#: src/features/go/index.tsx
+msgid "{0, plural, one {# move} other {# moves}}"
+msgstr ""
+
 #. placeholder {0}: visible.length
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 msgid "{0, plural, one {# result} other {# results}}"
@@ -119,10 +124,6 @@ msgstr "{name} odmítl/a remízu"
 msgid "{name} offered a draw"
 msgstr "{name} nabídl/a remízu"
 
-#: src/features/go/components/move-line.tsx
-msgid "{name} passed"
-msgstr "{name} pasoval/a"
-
 #: src/features/go/components/chat-message-list.tsx
 msgid "{name} resigned"
 msgstr "{name} se vzdal/a"
@@ -167,10 +168,6 @@ msgstr "Deska Go {size}×{size}, váš tah. Pomocí šipek se pohybujte a Enter 
 #: src/features/go/components/go-board.tsx
 msgid "{size}×{size} Go board, your turn. Use arrow keys to navigate and Enter or Space to place a white stone."
 msgstr "Deska Go {size}×{size}, váš tah. Pomocí šipek se pohybujte a Enter nebo mezerníkem umístěte bílý kámen."
-
-#: src/features/go/components/move-line.tsx
-msgid "{subject} played <0>{moveLabel}</0>"
-msgstr "{subject} zahrál <0>{moveLabel}</0>"
 
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
 msgid "{topicLabel} moved to the {categoryLabel} category"
@@ -1042,8 +1039,8 @@ msgid "Draw agreed"
 msgstr "Remíza dohodnuta"
 
 #: src/features/go/index.tsx
-msgid "Draw offered — waiting for {opponentName}"
-msgstr "Nabídnuta remíza — čeká se na {opponentName}"
+msgid "Draw offered"
+msgstr ""
 
 #: src/features/go/stats.tsx
 msgid "Drawn"
@@ -1964,6 +1961,8 @@ msgstr "Rodič"
 
 #: src/features/go/index.tsx
 #: src/features/go/index.tsx
+#: src/features/go/index.tsx
+#: src/features/go/index.tsx
 msgid "Pass"
 msgstr "Vynechat"
 
@@ -2654,6 +2653,10 @@ msgstr "Tímto trvale smažete hru a její chat. Tuto akci nelze vzít zpět."
 msgid "Thursday"
 msgstr "Čtvrtek"
 
+#: src/features/go/index.tsx
+msgid "Time used"
+msgstr ""
+
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "To"
 msgstr "Kam"
@@ -2900,17 +2903,13 @@ msgstr "Rok"
 msgid "Yes"
 msgstr "Ano"
 
-#: src/features/go/components/move-line.tsx
+#: src/features/go/index.tsx
 msgid "You"
 msgstr "Vy"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."
 msgstr "K této sekci nemáte přístup."
-
-#: src/features/go/components/move-line.tsx
-msgid "You passed"
-msgstr "Pasovali jste"
 
 #: src/features/go/index.tsx
 msgid "You resigned — {opponentName} wins"

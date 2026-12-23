@@ -9,7 +9,6 @@ import type {
 import { useLingui } from '@lingui/react/macro'
 import { GameChatMessageList } from '@mochi/web'
 import type { GameMessage, GetMessagesResponse } from '@/api/games'
-import { MoveLine } from './move-line'
 
 interface ChatMessageListProps {
   messagesQuery: UseInfiniteQueryResult<
@@ -48,9 +47,6 @@ export function ChatMessageList({
         scoreAgreed: t`Score agreed`,
         scoreResumed: (name) => t`${name} resumed play`,
       }}
-      renderMove={(message, isSent) => (
-        <MoveLine message={message} isSent={isSent} />
-      )}
     />
   )
 }

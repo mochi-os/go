@@ -53,6 +53,11 @@ msgstr "[non establecido]"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {# ficheiro cambiado} other {# ficheiros cambiados}}"
 
+#. placeholder {0}: moveList.length
+#: src/features/go/index.tsx
+msgid "{0, plural, one {# move} other {# moves}}"
+msgstr ""
+
 #. placeholder {0}: visible.length
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 msgid "{0, plural, one {# result} other {# results}}"
@@ -119,10 +124,6 @@ msgstr "{name} rexeitou as táboas"
 msgid "{name} offered a draw"
 msgstr "{name} ofreceu táboas"
 
-#: src/features/go/components/move-line.tsx
-msgid "{name} passed"
-msgstr "{name} pasou"
-
 #: src/features/go/components/chat-message-list.tsx
 msgid "{name} resigned"
 msgstr "{name} abandonou"
@@ -167,10 +168,6 @@ msgstr "Taboleiro de Go {size}×{size}, a túa quenda. Usa as teclas de frecha p
 #: src/features/go/components/go-board.tsx
 msgid "{size}×{size} Go board, your turn. Use arrow keys to navigate and Enter or Space to place a white stone."
 msgstr "Taboleiro de Go {size}×{size}, a túa quenda. Usa as teclas de frecha para navegar e Intro ou Espazo para colocar unha pedra branca."
-
-#: src/features/go/components/move-line.tsx
-msgid "{subject} played <0>{moveLabel}</0>"
-msgstr "{subject} xogou <0>{moveLabel}</0>"
 
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
 msgid "{topicLabel} moved to the {categoryLabel} category"
@@ -1042,8 +1039,8 @@ msgid "Draw agreed"
 msgstr "Empate acordado"
 
 #: src/features/go/index.tsx
-msgid "Draw offered — waiting for {opponentName}"
-msgstr "Empate ofrecido — agardando por {opponentName}"
+msgid "Draw offered"
+msgstr ""
 
 #: src/features/go/stats.tsx
 msgid "Drawn"
@@ -1964,6 +1961,8 @@ msgstr "Pai"
 
 #: src/features/go/index.tsx
 #: src/features/go/index.tsx
+#: src/features/go/index.tsx
+#: src/features/go/index.tsx
 msgid "Pass"
 msgstr "Pasar"
 
@@ -2654,6 +2653,10 @@ msgstr "Isto eliminará permanentemente a partida e a súa conversa. Esta acció
 msgid "Thursday"
 msgstr "Xoves"
 
+#: src/features/go/index.tsx
+msgid "Time used"
+msgstr ""
+
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "To"
 msgstr "A"
@@ -2900,17 +2903,13 @@ msgstr "Ano"
 msgid "Yes"
 msgstr "Si"
 
-#: src/features/go/components/move-line.tsx
+#: src/features/go/index.tsx
 msgid "You"
 msgstr "Ti"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."
 msgstr "Non tes acceso a esta sección."
-
-#: src/features/go/components/move-line.tsx
-msgid "You passed"
-msgstr "Pasaches"
 
 #: src/features/go/index.tsx
 msgid "You resigned — {opponentName} wins"

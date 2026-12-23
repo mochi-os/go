@@ -53,6 +53,11 @@ msgstr "[gan socrú]"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {# chomhad athraithe} two {# chomhad athraithe} few {# chomhad athraithe} many {# gcomhad athraithe} other {# comhad athraithe}}"
 
+#. placeholder {0}: moveList.length
+#: src/features/go/index.tsx
+msgid "{0, plural, one {# move} other {# moves}}"
+msgstr ""
+
 #. placeholder {0}: visible.length
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 msgid "{0, plural, one {# result} other {# results}}"
@@ -119,10 +124,6 @@ msgstr "Dhiúltaigh {name} an cothrom"
 msgid "{name} offered a draw"
 msgstr "Thairg {name} cothrom"
 
-#: src/features/go/components/move-line.tsx
-msgid "{name} passed"
-msgstr "Lig {name} an seal thart"
-
 #: src/features/go/components/chat-message-list.tsx
 msgid "{name} resigned"
 msgstr "Ghéill {name}"
@@ -167,10 +168,6 @@ msgstr "{size}×{size} clár Go, do sheal. Úsáid eochracha saighde chun nascle
 #: src/features/go/components/go-board.tsx
 msgid "{size}×{size} Go board, your turn. Use arrow keys to navigate and Enter or Space to place a white stone."
 msgstr "{size}×{size} clár Go, do sheal. Úsáid eochracha saighde chun nascleanúint a dhéanamh agus Enter nó Spás chun cloch bhán a chur."
-
-#: src/features/go/components/move-line.tsx
-msgid "{subject} played <0>{moveLabel}</0>"
-msgstr "D'imir {subject} <0>{moveLabel}</0>"
 
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
 msgid "{topicLabel} moved to the {categoryLabel} category"
@@ -1042,8 +1039,8 @@ msgid "Draw agreed"
 msgstr "Aontaíodh ar chomhscór"
 
 #: src/features/go/index.tsx
-msgid "Draw offered — waiting for {opponentName}"
-msgstr "Comhionannas tairgthe — ag fanacht le {opponentName}"
+msgid "Draw offered"
+msgstr ""
 
 #: src/features/go/stats.tsx
 msgid "Drawn"
@@ -1964,6 +1961,8 @@ msgstr "Tuismitheoir"
 
 #: src/features/go/index.tsx
 #: src/features/go/index.tsx
+#: src/features/go/index.tsx
+#: src/features/go/index.tsx
 msgid "Pass"
 msgstr "Lig thar"
 
@@ -2654,6 +2653,10 @@ msgstr "Scriosfaidh sé seo an cluiche agus a chomhrá go buan. Ní féidir é s
 msgid "Thursday"
 msgstr "Déardaoin"
 
+#: src/features/go/index.tsx
+msgid "Time used"
+msgstr ""
+
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "To"
 msgstr "Go dtí"
@@ -2900,17 +2903,13 @@ msgstr "Bliain"
 msgid "Yes"
 msgstr "Tá"
 
-#: src/features/go/components/move-line.tsx
+#: src/features/go/index.tsx
 msgid "You"
 msgstr "Tusa"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."
 msgstr "Níl rochtain agat ar an rannán seo."
-
-#: src/features/go/components/move-line.tsx
-msgid "You passed"
-msgstr "Lig tú do sheal thart"
 
 #: src/features/go/index.tsx
 msgid "You resigned — {opponentName} wins"

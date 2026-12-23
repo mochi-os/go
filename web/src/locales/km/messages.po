@@ -53,6 +53,11 @@ msgstr "[មិនបានកំណត់]"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {បានផ្លាស់ប្ដូរឯកសារ #} other {បានផ្លាស់ប្ដូរឯកសារ #}}"
 
+#. placeholder {0}: moveList.length
+#: src/features/go/index.tsx
+msgid "{0, plural, one {# move} other {# moves}}"
+msgstr ""
+
 #. placeholder {0}: visible.length
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 msgid "{0, plural, one {# result} other {# results}}"
@@ -119,10 +124,6 @@ msgstr "{name} បានបដិសេធការស្មើ"
 msgid "{name} offered a draw"
 msgstr "{name} បានស្នើស្មើ"
 
-#: src/features/go/components/move-line.tsx
-msgid "{name} passed"
-msgstr "{name} បានរំលងវេន"
-
 #: src/features/go/components/chat-message-list.tsx
 msgid "{name} resigned"
 msgstr "{name} បានចុះចាញ់"
@@ -167,10 +168,6 @@ msgstr "ក្តារ Go {size}×{size}, វេនរបស់អ្នក។ 
 #: src/features/go/components/go-board.tsx
 msgid "{size}×{size} Go board, your turn. Use arrow keys to navigate and Enter or Space to place a white stone."
 msgstr "ក្តារ Go {size}×{size}, វេនរបស់អ្នក។ ប្រើគ្រាប់ចុចព្រួញដើម្បីរុករក និង Enter ឬ Space ដើម្បីដាក់ដុំថ្មស។"
-
-#: src/features/go/components/move-line.tsx
-msgid "{subject} played <0>{moveLabel}</0>"
-msgstr "{subject} បានលេង <0>{moveLabel}</0>"
 
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
 msgid "{topicLabel} moved to the {categoryLabel} category"
@@ -1042,8 +1039,8 @@ msgid "Draw agreed"
 msgstr "បានយល់ព្រមស្មើ"
 
 #: src/features/go/index.tsx
-msgid "Draw offered — waiting for {opponentName}"
-msgstr "បានស្នើស្មើ — កំពុងរង់ចាំ {opponentName}"
+msgid "Draw offered"
+msgstr ""
 
 #: src/features/go/stats.tsx
 msgid "Drawn"
@@ -1964,6 +1961,8 @@ msgstr "មេ"
 
 #: src/features/go/index.tsx
 #: src/features/go/index.tsx
+#: src/features/go/index.tsx
+#: src/features/go/index.tsx
 msgid "Pass"
 msgstr "ឆ្លងកាត់"
 
@@ -2654,6 +2653,10 @@ msgstr "សកម្មភាពនេះនឹងលុបហ្គេម ន�
 msgid "Thursday"
 msgstr "ថ្ងៃព្រហស្បតិ៍"
 
+#: src/features/go/index.tsx
+msgid "Time used"
+msgstr ""
+
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "To"
 msgstr "ទៅ"
@@ -2900,17 +2903,13 @@ msgstr "ឆ្នាំ"
 msgid "Yes"
 msgstr "បាទ/ចាស"
 
-#: src/features/go/components/move-line.tsx
+#: src/features/go/index.tsx
 msgid "You"
 msgstr "អ្នក"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."
 msgstr "អ្នកមិនមានសិទ្ធិចូលប្រើផ្នែកនេះទេ។"
-
-#: src/features/go/components/move-line.tsx
-msgid "You passed"
-msgstr "អ្នកបានរំលងវេន"
 
 #: src/features/go/index.tsx
 msgid "You resigned — {opponentName} wins"

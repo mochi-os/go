@@ -53,6 +53,11 @@ msgstr "[təyin edilməyib]"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {# fayl dəyişdirildi} other {# fayl dəyişdirildi}}"
 
+#. placeholder {0}: moveList.length
+#: src/features/go/index.tsx
+msgid "{0, plural, one {# move} other {# moves}}"
+msgstr ""
+
 #. placeholder {0}: visible.length
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 msgid "{0, plural, one {# result} other {# results}}"
@@ -119,10 +124,6 @@ msgstr "{name} heç-heçəni rədd etdi"
 msgid "{name} offered a draw"
 msgstr "{name} heç-heçə təklif etdi"
 
-#: src/features/go/components/move-line.tsx
-msgid "{name} passed"
-msgstr "{name} pas verdi"
-
 #: src/features/go/components/chat-message-list.tsx
 msgid "{name} resigned"
 msgstr "{name} təslim oldu"
@@ -167,10 +168,6 @@ msgstr "{size}×{size} Go lövhəsi, sizin növbənizdir. Naviqasiya üçün ox 
 #: src/features/go/components/go-board.tsx
 msgid "{size}×{size} Go board, your turn. Use arrow keys to navigate and Enter or Space to place a white stone."
 msgstr "{size}×{size} Go lövhəsi, sizin növbənizdir. Naviqasiya üçün ox düymələrindən, ağ daş qoymaq üçün Enter və ya Boşluq düyməsindən istifadə edin."
-
-#: src/features/go/components/move-line.tsx
-msgid "{subject} played <0>{moveLabel}</0>"
-msgstr "{subject} <0>{moveLabel}</0> oynadı"
 
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
 msgid "{topicLabel} moved to the {categoryLabel} category"
@@ -1042,8 +1039,8 @@ msgid "Draw agreed"
 msgstr "Heç-heçəyə razılaşıldı"
 
 #: src/features/go/index.tsx
-msgid "Draw offered — waiting for {opponentName}"
-msgstr "Heç-heçə təklif edildi — {opponentName} gözlənilir"
+msgid "Draw offered"
+msgstr ""
 
 #: src/features/go/stats.tsx
 msgid "Drawn"
@@ -1964,6 +1961,8 @@ msgstr "Əsas"
 
 #: src/features/go/index.tsx
 #: src/features/go/index.tsx
+#: src/features/go/index.tsx
+#: src/features/go/index.tsx
 msgid "Pass"
 msgstr "Pas"
 
@@ -2654,6 +2653,10 @@ msgstr "Bu, oyunu və onun söhbətini həmişəlik siləcək. Bu geri qaytarıl
 msgid "Thursday"
 msgstr "Cümə axşamı"
 
+#: src/features/go/index.tsx
+msgid "Time used"
+msgstr ""
+
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "To"
 msgstr "Hara"
@@ -2900,17 +2903,13 @@ msgstr "İl"
 msgid "Yes"
 msgstr "Bəli"
 
-#: src/features/go/components/move-line.tsx
+#: src/features/go/index.tsx
 msgid "You"
 msgstr "Siz"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."
 msgstr "Bu bölməyə girişiniz yoxdur."
-
-#: src/features/go/components/move-line.tsx
-msgid "You passed"
-msgstr "Siz pas verdiniz"
 
 #: src/features/go/index.tsx
 msgid "You resigned — {opponentName} wins"

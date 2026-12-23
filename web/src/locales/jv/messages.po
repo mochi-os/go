@@ -53,6 +53,11 @@ msgstr "[ora disetel]"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {# file diowahi} other {# file diowahi}}"
 
+#. placeholder {0}: moveList.length
+#: src/features/go/index.tsx
+msgid "{0, plural, one {# move} other {# moves}}"
+msgstr ""
+
 #. placeholder {0}: visible.length
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 msgid "{0, plural, one {# result} other {# results}}"
@@ -119,10 +124,6 @@ msgstr "{name} nolak remis"
 msgid "{name} offered a draw"
 msgstr "{name} nawakake remis"
 
-#: src/features/go/components/move-line.tsx
-msgid "{name} passed"
-msgstr "{name} nglewati giliran"
-
 #: src/features/go/components/chat-message-list.tsx
 msgid "{name} resigned"
 msgstr "{name} nyerah"
@@ -167,10 +168,6 @@ msgstr "Papan Go {size}×{size}, giliranmu. Gunakaké tombol panah kanggo naviga
 #: src/features/go/components/go-board.tsx
 msgid "{size}×{size} Go board, your turn. Use arrow keys to navigate and Enter or Space to place a white stone."
 msgstr "Papan Go {size}×{size}, giliranmu. Gunakaké tombol panah kanggo navigasi lan Enter utawa Spasi kanggo nyelehake watu putih."
-
-#: src/features/go/components/move-line.tsx
-msgid "{subject} played <0>{moveLabel}</0>"
-msgstr "{subject} main <0>{moveLabel}</0>"
 
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
 msgid "{topicLabel} moved to the {categoryLabel} category"
@@ -1042,8 +1039,8 @@ msgid "Draw agreed"
 msgstr "Remis disarujuki"
 
 #: src/features/go/index.tsx
-msgid "Draw offered — waiting for {opponentName}"
-msgstr "Tawaran imbang — ngenténi {opponentName}"
+msgid "Draw offered"
+msgstr ""
 
 #: src/features/go/stats.tsx
 msgid "Drawn"
@@ -1964,6 +1961,8 @@ msgstr "Induk"
 
 #: src/features/go/index.tsx
 #: src/features/go/index.tsx
+#: src/features/go/index.tsx
+#: src/features/go/index.tsx
 msgid "Pass"
 msgstr "Pass"
 
@@ -2654,6 +2653,10 @@ msgstr "Iki bakal mbusak game lan obrolane kanthi permanen. Tindakan iki ora bis
 msgid "Thursday"
 msgstr "Kemis"
 
+#: src/features/go/index.tsx
+msgid "Time used"
+msgstr ""
+
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "To"
 msgstr "Menyang"
@@ -2900,17 +2903,13 @@ msgstr "Taun"
 msgid "Yes"
 msgstr "Iya"
 
-#: src/features/go/components/move-line.tsx
+#: src/features/go/index.tsx
 msgid "You"
 msgstr "Sampéyan"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."
 msgstr "Sampeyan ora duwe akses menyang bagean iki."
-
-#: src/features/go/components/move-line.tsx
-msgid "You passed"
-msgstr "Sampéyan nglewati giliran"
 
 #: src/features/go/index.tsx
 msgid "You resigned — {opponentName} wins"

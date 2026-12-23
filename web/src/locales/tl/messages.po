@@ -53,6 +53,11 @@ msgstr "[hindi naitakda]"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {# file ang binago} other {# file ang binago}}"
 
+#. placeholder {0}: moveList.length
+#: src/features/go/index.tsx
+msgid "{0, plural, one {# move} other {# moves}}"
+msgstr ""
+
 #. placeholder {0}: visible.length
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 msgid "{0, plural, one {# result} other {# results}}"
@@ -119,10 +124,6 @@ msgstr "Tinanggihan ni {name} ang tabla"
 msgid "{name} offered a draw"
 msgstr "Nag-alok ng tabla si {name}"
 
-#: src/features/go/components/move-line.tsx
-msgid "{name} passed"
-msgstr "Pumasa si {name}"
-
 #: src/features/go/components/chat-message-list.tsx
 msgid "{name} resigned"
 msgstr "Sumuko si {name}"
@@ -167,10 +168,6 @@ msgstr "{size}×{size} Go board, iyong turn. Gamitin ang arrow keys para mag-nav
 #: src/features/go/components/go-board.tsx
 msgid "{size}×{size} Go board, your turn. Use arrow keys to navigate and Enter or Space to place a white stone."
 msgstr "{size}×{size} Go board, iyong turn. Gamitin ang arrow keys para mag-navigate at Enter o Space para maglagay ng puting bato."
-
-#: src/features/go/components/move-line.tsx
-msgid "{subject} played <0>{moveLabel}</0>"
-msgstr "Naglaro si {subject} ng <0>{moveLabel}</0>"
 
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
 msgid "{topicLabel} moved to the {categoryLabel} category"
@@ -1042,8 +1039,8 @@ msgid "Draw agreed"
 msgstr "Pinagkasunduan ang tabla"
 
 #: src/features/go/index.tsx
-msgid "Draw offered — waiting for {opponentName}"
-msgstr "Inalok ang draw — naghihintay kay {opponentName}"
+msgid "Draw offered"
+msgstr ""
 
 #: src/features/go/stats.tsx
 msgid "Drawn"
@@ -1964,6 +1961,8 @@ msgstr "Magulang"
 
 #: src/features/go/index.tsx
 #: src/features/go/index.tsx
+#: src/features/go/index.tsx
+#: src/features/go/index.tsx
 msgid "Pass"
 msgstr "Pumasa"
 
@@ -2654,6 +2653,10 @@ msgstr "Permanenteng buburahin nito ang laro at ang chat nito. Hindi na maaaring
 msgid "Thursday"
 msgstr "Huwebes"
 
+#: src/features/go/index.tsx
+msgid "Time used"
+msgstr ""
+
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "To"
 msgstr "Papunta"
@@ -2900,17 +2903,13 @@ msgstr "Taon"
 msgid "Yes"
 msgstr "Oo"
 
-#: src/features/go/components/move-line.tsx
+#: src/features/go/index.tsx
 msgid "You"
 msgstr "Ikaw"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."
 msgstr "Wala kang access sa seksyong ito."
-
-#: src/features/go/components/move-line.tsx
-msgid "You passed"
-msgstr "Pumasa ka"
 
 #: src/features/go/index.tsx
 msgid "You resigned — {opponentName} wins"

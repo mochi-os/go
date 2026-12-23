@@ -53,6 +53,11 @@ msgstr "[nije postavljeno]"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {# datoteka promijenjena} few {# datoteke promijenjene} other {# datoteka promijenjeno}}"
 
+#. placeholder {0}: moveList.length
+#: src/features/go/index.tsx
+msgid "{0, plural, one {# move} other {# moves}}"
+msgstr ""
+
 #. placeholder {0}: visible.length
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 msgid "{0, plural, one {# result} other {# results}}"
@@ -119,10 +124,6 @@ msgstr "{name} je odbio remi"
 msgid "{name} offered a draw"
 msgstr "{name} je ponudio remi"
 
-#: src/features/go/components/move-line.tsx
-msgid "{name} passed"
-msgstr "{name} je preskočio potez"
-
 #: src/features/go/components/chat-message-list.tsx
 msgid "{name} resigned"
 msgstr "{name} je predao"
@@ -167,10 +168,6 @@ msgstr "{size}×{size} Go ploča, vaš red. Koristite tipke sa strelicama za nav
 #: src/features/go/components/go-board.tsx
 msgid "{size}×{size} Go board, your turn. Use arrow keys to navigate and Enter or Space to place a white stone."
 msgstr "{size}×{size} Go ploča, vaš red. Koristite tipke sa strelicama za navigaciju i Enter ili razmaknicu za postavljanje bijelog kamena."
-
-#: src/features/go/components/move-line.tsx
-msgid "{subject} played <0>{moveLabel}</0>"
-msgstr "{subject} je odigrao <0>{moveLabel}</0>"
 
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
 msgid "{topicLabel} moved to the {categoryLabel} category"
@@ -1042,8 +1039,8 @@ msgid "Draw agreed"
 msgstr "Remi dogovoren"
 
 #: src/features/go/index.tsx
-msgid "Draw offered — waiting for {opponentName}"
-msgstr "Ponuđen remi — čeka se {opponentName}"
+msgid "Draw offered"
+msgstr ""
 
 #: src/features/go/stats.tsx
 msgid "Drawn"
@@ -1964,6 +1961,8 @@ msgstr "Nadređeni"
 
 #: src/features/go/index.tsx
 #: src/features/go/index.tsx
+#: src/features/go/index.tsx
+#: src/features/go/index.tsx
 msgid "Pass"
 msgstr "Predaj"
 
@@ -2654,6 +2653,10 @@ msgstr "Ovo će trajno izbrisati igru i njezin razgovor. Ova radnja ne može se 
 msgid "Thursday"
 msgstr "Četvrtak"
 
+#: src/features/go/index.tsx
+msgid "Time used"
+msgstr ""
+
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "To"
 msgstr "Za"
@@ -2900,17 +2903,13 @@ msgstr "Godina"
 msgid "Yes"
 msgstr "Da"
 
-#: src/features/go/components/move-line.tsx
+#: src/features/go/index.tsx
 msgid "You"
 msgstr "Vi"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."
 msgstr "Nemate pristup ovom odjeljku."
-
-#: src/features/go/components/move-line.tsx
-msgid "You passed"
-msgstr "Preskočili ste potez"
 
 #: src/features/go/index.tsx
 msgid "You resigned — {opponentName} wins"

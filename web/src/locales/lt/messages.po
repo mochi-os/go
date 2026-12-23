@@ -53,6 +53,11 @@ msgstr "[nenustatyta]"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {pakeistas # failas} few {pakeisti # failai} many {pakeista # failo} other {pakeista # failų}}"
 
+#. placeholder {0}: moveList.length
+#: src/features/go/index.tsx
+msgid "{0, plural, one {# move} other {# moves}}"
+msgstr ""
+
 #. placeholder {0}: visible.length
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 msgid "{0, plural, one {# result} other {# results}}"
@@ -119,10 +124,6 @@ msgstr "{name} atmetė lygiąsias"
 msgid "{name} offered a draw"
 msgstr "{name} pasiūlė lygiąsias"
 
-#: src/features/go/components/move-line.tsx
-msgid "{name} passed"
-msgstr "{name} praleido ėjimą"
-
 #: src/features/go/components/chat-message-list.tsx
 msgid "{name} resigned"
 msgstr "{name} pasidavė"
@@ -167,10 +168,6 @@ msgstr "{size}×{size} Go lenta, jūsų eilė. Naudokite rodyklių klavišus nav
 #: src/features/go/components/go-board.tsx
 msgid "{size}×{size} Go board, your turn. Use arrow keys to navigate and Enter or Space to place a white stone."
 msgstr "{size}×{size} Go lenta, jūsų eilė. Naudokite rodyklių klavišus naviguoti ir Enter arba tarpą baltam akmeniui padėti."
-
-#: src/features/go/components/move-line.tsx
-msgid "{subject} played <0>{moveLabel}</0>"
-msgstr "{subject} sužaidė <0>{moveLabel}</0>"
 
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
 msgid "{topicLabel} moved to the {categoryLabel} category"
@@ -1042,8 +1039,8 @@ msgid "Draw agreed"
 msgstr "Dėl lygiųjų susitarta"
 
 #: src/features/go/index.tsx
-msgid "Draw offered — waiting for {opponentName}"
-msgstr "Pasiūlytos lygiosios — laukiama {opponentName}"
+msgid "Draw offered"
+msgstr ""
 
 #: src/features/go/stats.tsx
 msgid "Drawn"
@@ -1964,6 +1961,8 @@ msgstr "Tėvas"
 
 #: src/features/go/index.tsx
 #: src/features/go/index.tsx
+#: src/features/go/index.tsx
+#: src/features/go/index.tsx
 msgid "Pass"
 msgstr "Praleisti"
 
@@ -2654,6 +2653,10 @@ msgstr "Tai visam laikui ištrins žaidimą ir jo pokalbį. Šio veiksmo negalim
 msgid "Thursday"
 msgstr "Ketvirtadienis"
 
+#: src/features/go/index.tsx
+msgid "Time used"
+msgstr ""
+
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "To"
 msgstr "Kur"
@@ -2900,17 +2903,13 @@ msgstr "Metai"
 msgid "Yes"
 msgstr "Taip"
 
-#: src/features/go/components/move-line.tsx
+#: src/features/go/index.tsx
 msgid "You"
 msgstr "Jūs"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."
 msgstr "Neturite prieigos prie šios skilties."
-
-#: src/features/go/components/move-line.tsx
-msgid "You passed"
-msgstr "Jūs praleidote ėjimą"
 
 #: src/features/go/index.tsx
 msgid "You resigned — {opponentName} wins"

@@ -53,6 +53,11 @@ msgstr "[ਸੈੱਟ ਨਹੀਂ]"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {# ਫ਼ਾਈਲ ਬਦਲੀ} other {# ਫ਼ਾਈਲਾਂ ਬਦਲੀਆਂ}}"
 
+#. placeholder {0}: moveList.length
+#: src/features/go/index.tsx
+msgid "{0, plural, one {# move} other {# moves}}"
+msgstr ""
+
 #. placeholder {0}: visible.length
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 msgid "{0, plural, one {# result} other {# results}}"
@@ -119,10 +124,6 @@ msgstr "{name} ਨੇ ਡਰਾਅ ਠੁਕਰਾ ਦਿੱਤਾ"
 msgid "{name} offered a draw"
 msgstr "{name} ਨੇ ਡਰਾਅ ਦੀ ਪੇਸ਼ਕਸ਼ ਕੀਤੀ"
 
-#: src/features/go/components/move-line.tsx
-msgid "{name} passed"
-msgstr "{name} ਨੇ ਪਾਸ ਕੀਤਾ"
-
 #: src/features/go/components/chat-message-list.tsx
 msgid "{name} resigned"
 msgstr "{name} ਨੇ ਹਾਰ ਮੰਨ ਲਈ"
@@ -167,10 +168,6 @@ msgstr "{size}×{size} Go ਬੋਰਡ, ਤੁਹਾਡੀ ਵਾਰੀ। ਨ�
 #: src/features/go/components/go-board.tsx
 msgid "{size}×{size} Go board, your turn. Use arrow keys to navigate and Enter or Space to place a white stone."
 msgstr "{size}×{size} Go ਬੋਰਡ, ਤੁਹਾਡੀ ਵਾਰੀ। ਨੇਵੀਗੇਟ ਕਰਨ ਲਈ ਤੀਰ ਕੀਜ਼ ਅਤੇ ਸਫ਼ੈਦ ਪੱਥਰ ਰੱਖਣ ਲਈ Enter ਜਾਂ Space ਵਰਤੋ।"
-
-#: src/features/go/components/move-line.tsx
-msgid "{subject} played <0>{moveLabel}</0>"
-msgstr "{subject} ਨੇ ਖੇਡਿਆ <0>{moveLabel}</0>"
 
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
 msgid "{topicLabel} moved to the {categoryLabel} category"
@@ -1042,8 +1039,8 @@ msgid "Draw agreed"
 msgstr "ਡਰਾਅ 'ਤੇ ਸਹਿਮਤੀ ਹੋਈ"
 
 #: src/features/go/index.tsx
-msgid "Draw offered — waiting for {opponentName}"
-msgstr "ਡਰਾਅ ਦੀ ਪੇਸ਼ਕਸ਼ ਕੀਤੀ — {opponentName} ਦੀ ਉਡੀਕ ਕਰ ਰਹੇ ਹਾਂ"
+msgid "Draw offered"
+msgstr ""
 
 #: src/features/go/stats.tsx
 msgid "Drawn"
@@ -1964,6 +1961,8 @@ msgstr "ਪੇਰੈਂਟ"
 
 #: src/features/go/index.tsx
 #: src/features/go/index.tsx
+#: src/features/go/index.tsx
+#: src/features/go/index.tsx
 msgid "Pass"
 msgstr "ਪਾਸ"
 
@@ -2654,6 +2653,10 @@ msgstr "ਇਹ ਗੇਮ ਅਤੇ ਇਸਦੀ ਚੈਟ ਨੂੰ ਸਥਾਈ
 msgid "Thursday"
 msgstr "ਵੀਰਵਾਰ"
 
+#: src/features/go/index.tsx
+msgid "Time used"
+msgstr ""
+
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "To"
 msgstr "ਵੱਲ"
@@ -2900,17 +2903,13 @@ msgstr "ਸਾਲ"
 msgid "Yes"
 msgstr "ਹਾਂ"
 
-#: src/features/go/components/move-line.tsx
+#: src/features/go/index.tsx
 msgid "You"
 msgstr "ਤੁਸੀਂ"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."
 msgstr "ਤੁਹਾਡੇ ਕੋਲ ਇਸ ਭਾਗ ਤੱਕ ਪਹੁੰਚ ਨਹੀਂ ਹੈ।"
-
-#: src/features/go/components/move-line.tsx
-msgid "You passed"
-msgstr "ਤੁਸੀਂ ਪਾਸ ਕੀਤਾ"
 
 #: src/features/go/index.tsx
 msgid "You resigned — {opponentName} wins"

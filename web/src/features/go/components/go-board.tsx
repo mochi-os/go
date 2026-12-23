@@ -154,7 +154,11 @@ export function GoBoard({
   // Cell size calculation
   const cellPx = size === 19 ? 28 : size === 13 ? 36 : 48
   const boardPx = cellPx * (size - 1)
-  const padding = Math.round(cellPx * 0.8)
+  // Wide enough that a stone on the edge line, 0.45 of a cell in radius, never
+  // covers the coordinates outside it.
+  const padding = Math.round(cellPx * 1.1)
+  const labelInset = cellPx * 0.36
+  const labelSize = cellPx * 0.42
   const totalPx = boardPx + padding * 2
 
   // Column labels (skip I)
@@ -168,10 +172,7 @@ export function GoBoard({
       : t`${size}×${size} Go board`
 
   return (
-    <div
-      className='go-board-container mx-auto w-full'
-      style={{ maxWidth: 'min(100cqw, 100cqh)' }}
-    >
+    <div className='go-board-container w-full'>
       <svg
         viewBox={`0 0 ${totalPx} ${totalPx}`}
         className='h-full w-full'
@@ -240,10 +241,10 @@ export function GoBoard({
             {/* Top letters */}
             <text
               x={padding + i * cellPx}
-              y={padding * 0.45}
+              y={labelInset}
               textAnchor='middle'
               dominantBaseline='middle'
-              fontSize={cellPx * 0.35}
+              fontSize={labelSize}
               style={{ fill: 'var(--go-board-label)' }}
               className='select-none'
             >
@@ -252,10 +253,10 @@ export function GoBoard({
             {/* Bottom letters */}
             <text
               x={padding + i * cellPx}
-              y={totalPx - padding * 0.45}
+              y={totalPx - labelInset}
               textAnchor='middle'
               dominantBaseline='middle'
-              fontSize={cellPx * 0.35}
+              fontSize={labelSize}
               style={{ fill: 'var(--go-board-label)' }}
               className='select-none'
             >
@@ -263,11 +264,11 @@ export function GoBoard({
             </text>
             {/* Left numbers */}
             <text
-              x={padding * 0.45}
+              x={labelInset}
               y={padding + i * cellPx}
               textAnchor='middle'
               dominantBaseline='middle'
-              fontSize={cellPx * 0.35}
+              fontSize={labelSize}
               style={{ fill: 'var(--go-board-label)' }}
               className='select-none'
             >
@@ -275,11 +276,11 @@ export function GoBoard({
             </text>
             {/* Right numbers */}
             <text
-              x={totalPx - padding * 0.45}
+              x={totalPx - labelInset}
               y={padding + i * cellPx}
               textAnchor='middle'
               dominantBaseline='middle'
-              fontSize={cellPx * 0.35}
+              fontSize={labelSize}
               style={{ fill: 'var(--go-board-label)' }}
               className='select-none'
             >

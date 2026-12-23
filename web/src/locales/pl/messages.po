@@ -53,6 +53,11 @@ msgstr "[nie ustawiono]"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {# plik zmieniony} few {# pliki zmienione} many {# plików zmienionych} other {# pliku zmienionego}}"
 
+#. placeholder {0}: moveList.length
+#: src/features/go/index.tsx
+msgid "{0, plural, one {# move} other {# moves}}"
+msgstr ""
+
 #. placeholder {0}: visible.length
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 msgid "{0, plural, one {# result} other {# results}}"
@@ -119,10 +124,6 @@ msgstr "{name} odrzucił remis"
 msgid "{name} offered a draw"
 msgstr "{name} zaproponował remis"
 
-#: src/features/go/components/move-line.tsx
-msgid "{name} passed"
-msgstr "{name} spasował"
-
 #: src/features/go/components/chat-message-list.tsx
 msgid "{name} resigned"
 msgstr "{name} poddał się"
@@ -167,10 +168,6 @@ msgstr "Plansza Go {size}×{size}, twoja kolej. Użyj strzałek do nawigacji ora
 #: src/features/go/components/go-board.tsx
 msgid "{size}×{size} Go board, your turn. Use arrow keys to navigate and Enter or Space to place a white stone."
 msgstr "Plansza Go {size}×{size}, twoja kolej. Użyj strzałek do nawigacji oraz Enter lub spacji, aby położyć biały kamień."
-
-#: src/features/go/components/move-line.tsx
-msgid "{subject} played <0>{moveLabel}</0>"
-msgstr "{subject} zagrał <0>{moveLabel}</0>"
 
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
 msgid "{topicLabel} moved to the {categoryLabel} category"
@@ -1042,8 +1039,8 @@ msgid "Draw agreed"
 msgstr "Uzgodniono remis"
 
 #: src/features/go/index.tsx
-msgid "Draw offered — waiting for {opponentName}"
-msgstr "Zaproponowano remis — oczekiwanie na {opponentName}"
+msgid "Draw offered"
+msgstr ""
 
 #: src/features/go/stats.tsx
 msgid "Drawn"
@@ -1964,6 +1961,8 @@ msgstr "Rodzic"
 
 #: src/features/go/index.tsx
 #: src/features/go/index.tsx
+#: src/features/go/index.tsx
+#: src/features/go/index.tsx
 msgid "Pass"
 msgstr "Pas"
 
@@ -2654,6 +2653,10 @@ msgstr "To trwale usunie grę i jej czat. Tej czynności nie można cofnąć."
 msgid "Thursday"
 msgstr "Czwartek"
 
+#: src/features/go/index.tsx
+msgid "Time used"
+msgstr ""
+
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "To"
 msgstr "Dokąd"
@@ -2900,17 +2903,13 @@ msgstr "Rok"
 msgid "Yes"
 msgstr "Tak"
 
-#: src/features/go/components/move-line.tsx
+#: src/features/go/index.tsx
 msgid "You"
 msgstr "Ty"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."
 msgstr "Nie masz dostępu do tej sekcji."
-
-#: src/features/go/components/move-line.tsx
-msgid "You passed"
-msgstr "Spasowałeś"
 
 #: src/features/go/index.tsx
 msgid "You resigned — {opponentName} wins"

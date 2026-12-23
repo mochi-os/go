@@ -25,3 +25,30 @@ export function lastStone(
     col: Number(match[3]),
   }
 }
+
+const ENTRY = /^([BW])\[(?:(\d+),(\d+)|pass)\]$/
+const LETTERS = 'ABCDEFGHJKLMNOPQRST'
+
+/**
+ * Every move in the record as the board's own coordinates (`D4`), or null for
+ * a pass, which the caller words. Read the way the board labels its points:
+ * letters skip I, and rows count up from the bottom. Entries this does not
+ * recognise are left out.
+ */
+export function moveCoordinates(
+  record: string,
+  size: number
+): (string | null)[] {
+  return record
+    .split(';')
+    .filter(Boolean)
+    .flatMap((entry) => {
+      const match = ENTRY.exec(entry)
+      if (!match) return []
+      if (match[2] === undefined) return [null]
+      const row = Number(match[2])
+      const col = Number(match[3])
+      if (row >= size || col >= size) return []
+      return [`${LETTERS[col]}${size - row}`]
+    })
+}

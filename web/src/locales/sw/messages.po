@@ -53,6 +53,11 @@ msgstr "[haijawekwa]"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {faili # limebadilishwa} other {faili # yamebadilishwa}}"
 
+#. placeholder {0}: moveList.length
+#: src/features/go/index.tsx
+msgid "{0, plural, one {# move} other {# moves}}"
+msgstr ""
+
 #. placeholder {0}: visible.length
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 msgid "{0, plural, one {# result} other {# results}}"
@@ -119,10 +124,6 @@ msgstr "{name} alikataa sare"
 msgid "{name} offered a draw"
 msgstr "{name} alipendekeza sare"
 
-#: src/features/go/components/move-line.tsx
-msgid "{name} passed"
-msgstr "{name} amepita"
-
 #: src/features/go/components/chat-message-list.tsx
 msgid "{name} resigned"
 msgstr "{name} alijiuzulu"
@@ -167,10 +168,6 @@ msgstr "Ubao wa Go {size}×{size}, zamu yako. Tumia vitufe vya mshale kusogea na
 #: src/features/go/components/go-board.tsx
 msgid "{size}×{size} Go board, your turn. Use arrow keys to navigate and Enter or Space to place a white stone."
 msgstr "Ubao wa Go {size}×{size}, zamu yako. Tumia vitufe vya mshale kusogea na Enter au Space kuweka jiwe jeupe."
-
-#: src/features/go/components/move-line.tsx
-msgid "{subject} played <0>{moveLabel}</0>"
-msgstr "{subject} alicheza <0>{moveLabel}</0>"
 
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
 msgid "{topicLabel} moved to the {categoryLabel} category"
@@ -1042,8 +1039,8 @@ msgid "Draw agreed"
 msgstr "Sare imekubaliwa"
 
 #: src/features/go/index.tsx
-msgid "Draw offered — waiting for {opponentName}"
-msgstr "Sare imetolewa — inasubiri {opponentName}"
+msgid "Draw offered"
+msgstr ""
 
 #: src/features/go/stats.tsx
 msgid "Drawn"
@@ -1964,6 +1961,8 @@ msgstr "Mzazi"
 
 #: src/features/go/index.tsx
 #: src/features/go/index.tsx
+#: src/features/go/index.tsx
+#: src/features/go/index.tsx
 msgid "Pass"
 msgstr "Pita"
 
@@ -2654,6 +2653,10 @@ msgstr "Hatua hii itafuta mchezo na mazungumzo yake kabisa. Hatua hii haiwezi ku
 msgid "Thursday"
 msgstr "Alhamisi"
 
+#: src/features/go/index.tsx
+msgid "Time used"
+msgstr ""
+
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "To"
 msgstr "Kwenda"
@@ -2900,17 +2903,13 @@ msgstr "Mwaka"
 msgid "Yes"
 msgstr "Ndiyo"
 
-#: src/features/go/components/move-line.tsx
+#: src/features/go/index.tsx
 msgid "You"
 msgstr "Wewe"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."
 msgstr "Huna ruhusa ya kufikia sehemu hii."
-
-#: src/features/go/components/move-line.tsx
-msgid "You passed"
-msgstr "Umepita"
 
 #: src/features/go/index.tsx
 msgid "You resigned — {opponentName} wins"

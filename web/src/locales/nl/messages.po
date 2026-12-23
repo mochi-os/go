@@ -53,6 +53,11 @@ msgstr "[niet ingesteld]"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {# bestand gewijzigd} other {# bestanden gewijzigd}}"
 
+#. placeholder {0}: moveList.length
+#: src/features/go/index.tsx
+msgid "{0, plural, one {# move} other {# moves}}"
+msgstr ""
+
 #. placeholder {0}: visible.length
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 msgid "{0, plural, one {# result} other {# results}}"
@@ -119,10 +124,6 @@ msgstr "{name} weigerde de remise"
 msgid "{name} offered a draw"
 msgstr "{name} bood remise aan"
 
-#: src/features/go/components/move-line.tsx
-msgid "{name} passed"
-msgstr "{name} paste"
-
 #: src/features/go/components/chat-message-list.tsx
 msgid "{name} resigned"
 msgstr "{name} gaf op"
@@ -167,10 +168,6 @@ msgstr "{size}×{size} Go-bord, jouw beurt. Gebruik pijltjestoetsen om te navige
 #: src/features/go/components/go-board.tsx
 msgid "{size}×{size} Go board, your turn. Use arrow keys to navigate and Enter or Space to place a white stone."
 msgstr "{size}×{size} Go-bord, jouw beurt. Gebruik pijltjestoetsen om te navigeren en Enter of Spatie om een witte steen te plaatsen."
-
-#: src/features/go/components/move-line.tsx
-msgid "{subject} played <0>{moveLabel}</0>"
-msgstr "{subject} speelde <0>{moveLabel}</0>"
 
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
 msgid "{topicLabel} moved to the {categoryLabel} category"
@@ -1042,8 +1039,8 @@ msgid "Draw agreed"
 msgstr "Remise overeengekomen"
 
 #: src/features/go/index.tsx
-msgid "Draw offered — waiting for {opponentName}"
-msgstr "Remise aangeboden — wachten op {opponentName}"
+msgid "Draw offered"
+msgstr ""
 
 #: src/features/go/stats.tsx
 msgid "Drawn"
@@ -1964,6 +1961,8 @@ msgstr "Bovenliggend"
 
 #: src/features/go/index.tsx
 #: src/features/go/index.tsx
+#: src/features/go/index.tsx
+#: src/features/go/index.tsx
 msgid "Pass"
 msgstr "Passen"
 
@@ -2654,6 +2653,10 @@ msgstr "Hierdoor worden het spel en de bijbehorende chat permanent verwijderd. D
 msgid "Thursday"
 msgstr "Donderdag"
 
+#: src/features/go/index.tsx
+msgid "Time used"
+msgstr ""
+
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "To"
 msgstr "Naar"
@@ -2900,17 +2903,13 @@ msgstr "Jaar"
 msgid "Yes"
 msgstr "Ja"
 
-#: src/features/go/components/move-line.tsx
+#: src/features/go/index.tsx
 msgid "You"
 msgstr "Jij"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."
 msgstr "Je hebt geen toegang tot dit onderdeel."
-
-#: src/features/go/components/move-line.tsx
-msgid "You passed"
-msgstr "Jij paste"
 
 #: src/features/go/index.tsx
 msgid "You resigned — {opponentName} wins"

@@ -53,6 +53,11 @@ msgstr "[heb ei osod]"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, zero {# ffeil wedi newid} one {# ffeil wedi newid} two {# ffeil wedi newid} few {# ffeil wedi newid} many {# ffeil wedi newid} other {# ffeil wedi newid}}"
 
+#. placeholder {0}: moveList.length
+#: src/features/go/index.tsx
+msgid "{0, plural, one {# move} other {# moves}}"
+msgstr ""
+
 #. placeholder {0}: visible.length
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 msgid "{0, plural, one {# result} other {# results}}"
@@ -119,10 +124,6 @@ msgstr "Gwrthododd {name} y cyfartal"
 msgid "{name} offered a draw"
 msgstr "Cynigiodd {name} gyfartal"
 
-#: src/features/go/components/move-line.tsx
-msgid "{name} passed"
-msgstr "Pasiodd {name}"
-
 #: src/features/go/components/chat-message-list.tsx
 msgid "{name} resigned"
 msgstr "Ildiodd {name}"
@@ -167,10 +168,6 @@ msgstr "Bwrdd Go {size}×{size}, eich tro chi. Defnyddiwch fysellau saeth i lywi
 #: src/features/go/components/go-board.tsx
 msgid "{size}×{size} Go board, your turn. Use arrow keys to navigate and Enter or Space to place a white stone."
 msgstr "Bwrdd Go {size}×{size}, eich tro chi. Defnyddiwch fysellau saeth i lywio ac Enter neu Space i osod carreg wen."
-
-#: src/features/go/components/move-line.tsx
-msgid "{subject} played <0>{moveLabel}</0>"
-msgstr "Chwaraeodd {subject} <0>{moveLabel}</0>"
 
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
 msgid "{topicLabel} moved to the {categoryLabel} category"
@@ -1042,8 +1039,8 @@ msgid "Draw agreed"
 msgstr "Cytunwyd ar gyfartal"
 
 #: src/features/go/index.tsx
-msgid "Draw offered — waiting for {opponentName}"
-msgstr "Cynigiwyd cyfartal — yn aros am {opponentName}"
+msgid "Draw offered"
+msgstr ""
 
 #: src/features/go/stats.tsx
 msgid "Drawn"
@@ -1964,6 +1961,8 @@ msgstr "Rhiant"
 
 #: src/features/go/index.tsx
 #: src/features/go/index.tsx
+#: src/features/go/index.tsx
+#: src/features/go/index.tsx
 msgid "Pass"
 msgstr "Pasio"
 
@@ -2654,6 +2653,10 @@ msgstr "Bydd hyn yn dileu'r gêm a'i sgwrs yn barhaol. Ni ellir dadwneud hyn."
 msgid "Thursday"
 msgstr "Dydd Iau"
 
+#: src/features/go/index.tsx
+msgid "Time used"
+msgstr ""
+
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "To"
 msgstr "I"
@@ -2900,17 +2903,13 @@ msgstr "Blwyddyn"
 msgid "Yes"
 msgstr "Iawn"
 
-#: src/features/go/components/move-line.tsx
+#: src/features/go/index.tsx
 msgid "You"
 msgstr "Chi"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."
 msgstr "Nid oes gennych fynediad i'r adran hon."
-
-#: src/features/go/components/move-line.tsx
-msgid "You passed"
-msgstr "Pasioch"
 
 #: src/features/go/index.tsx
 msgid "You resigned — {opponentName} wins"

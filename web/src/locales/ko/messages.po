@@ -53,6 +53,11 @@ msgstr "[설정 안 됨]"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {#개 파일 변경됨} other {#개 파일 변경됨}}"
 
+#. placeholder {0}: moveList.length
+#: src/features/go/index.tsx
+msgid "{0, plural, one {# move} other {# moves}}"
+msgstr ""
+
 #. placeholder {0}: visible.length
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 msgid "{0, plural, one {# result} other {# results}}"
@@ -119,10 +124,6 @@ msgstr "{name} 무승부 거절함"
 msgid "{name} offered a draw"
 msgstr "{name} 무승부 제안함"
 
-#: src/features/go/components/move-line.tsx
-msgid "{name} passed"
-msgstr "{name} 님이 패스했습니다"
-
 #: src/features/go/components/chat-message-list.tsx
 msgid "{name} resigned"
 msgstr "{name} 기권함"
@@ -167,10 +168,6 @@ msgstr "{size}×{size} 바둑판, 당신 차례입니다. 화살표 키로 이�
 #: src/features/go/components/go-board.tsx
 msgid "{size}×{size} Go board, your turn. Use arrow keys to navigate and Enter or Space to place a white stone."
 msgstr "{size}×{size} 바둑판, 당신 차례입니다. 화살표 키로 이동하고 Enter 또는 Space로 백돌을 놓으세요."
-
-#: src/features/go/components/move-line.tsx
-msgid "{subject} played <0>{moveLabel}</0>"
-msgstr "{subject}님이 <0>{moveLabel}</0>을(를) 두었습니다"
 
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
 msgid "{topicLabel} moved to the {categoryLabel} category"
@@ -1042,8 +1039,8 @@ msgid "Draw agreed"
 msgstr "무승부 합의됨"
 
 #: src/features/go/index.tsx
-msgid "Draw offered — waiting for {opponentName}"
-msgstr "무승부 제안됨 — {opponentName}의 응답을 기다리는 중"
+msgid "Draw offered"
+msgstr ""
 
 #: src/features/go/stats.tsx
 msgid "Drawn"
@@ -1964,6 +1961,8 @@ msgstr "상위"
 
 #: src/features/go/index.tsx
 #: src/features/go/index.tsx
+#: src/features/go/index.tsx
+#: src/features/go/index.tsx
 msgid "Pass"
 msgstr "패스"
 
@@ -2654,6 +2653,10 @@ msgstr "이 작업은 게임과 채팅을 영구적으로 삭제합니다. 이 �
 msgid "Thursday"
 msgstr "목요일"
 
+#: src/features/go/index.tsx
+msgid "Time used"
+msgstr ""
+
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "To"
 msgstr "도착지"
@@ -2900,17 +2903,13 @@ msgstr "연도"
 msgid "Yes"
 msgstr "예"
 
-#: src/features/go/components/move-line.tsx
+#: src/features/go/index.tsx
 msgid "You"
 msgstr "본인"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."
 msgstr "이 섹션에 대한 접근 권한이 없습니다."
-
-#: src/features/go/components/move-line.tsx
-msgid "You passed"
-msgstr "본인이 패스했습니다"
 
 #: src/features/go/index.tsx
 msgid "You resigned — {opponentName} wins"

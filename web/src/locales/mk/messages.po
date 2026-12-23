@@ -53,6 +53,11 @@ msgstr "[не е поставено]"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {# датотека променета} other {# датотеки променети}}"
 
+#. placeholder {0}: moveList.length
+#: src/features/go/index.tsx
+msgid "{0, plural, one {# move} other {# moves}}"
+msgstr ""
+
 #. placeholder {0}: visible.length
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 msgid "{0, plural, one {# result} other {# results}}"
@@ -119,10 +124,6 @@ msgstr "{name} го одби ремито"
 msgid "{name} offered a draw"
 msgstr "{name} понуди реми"
 
-#: src/features/go/components/move-line.tsx
-msgid "{name} passed"
-msgstr "{name} премина"
-
 #: src/features/go/components/chat-message-list.tsx
 msgid "{name} resigned"
 msgstr "{name} се предаде"
@@ -167,10 +168,6 @@ msgstr "{size}×{size} Go табла, ваш ред. Користете ги с�
 #: src/features/go/components/go-board.tsx
 msgid "{size}×{size} Go board, your turn. Use arrow keys to navigate and Enter or Space to place a white stone."
 msgstr "{size}×{size} Go табла, ваш ред. Користете ги стрелките за навигација и Enter или Space за поставување бел камен."
-
-#: src/features/go/components/move-line.tsx
-msgid "{subject} played <0>{moveLabel}</0>"
-msgstr "{subject} одигра <0>{moveLabel}</0>"
 
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
 msgid "{topicLabel} moved to the {categoryLabel} category"
@@ -1042,8 +1039,8 @@ msgid "Draw agreed"
 msgstr "Реми е договорено"
 
 #: src/features/go/index.tsx
-msgid "Draw offered — waiting for {opponentName}"
-msgstr "Понудено реми — се чека {opponentName}"
+msgid "Draw offered"
+msgstr ""
 
 #: src/features/go/stats.tsx
 msgid "Drawn"
@@ -1964,6 +1961,8 @@ msgstr "Родител"
 
 #: src/features/go/index.tsx
 #: src/features/go/index.tsx
+#: src/features/go/index.tsx
+#: src/features/go/index.tsx
 msgid "Pass"
 msgstr "Премини"
 
@@ -2654,6 +2653,10 @@ msgstr "Ова трајно ќе ја избрише играта и нејзи�
 msgid "Thursday"
 msgstr "Четврток"
 
+#: src/features/go/index.tsx
+msgid "Time used"
+msgstr ""
+
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "To"
 msgstr "До"
@@ -2900,17 +2903,13 @@ msgstr "Година"
 msgid "Yes"
 msgstr "Да"
 
-#: src/features/go/components/move-line.tsx
+#: src/features/go/index.tsx
 msgid "You"
 msgstr "Вие"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."
 msgstr "Немате пристап до овој дел."
-
-#: src/features/go/components/move-line.tsx
-msgid "You passed"
-msgstr "Вие преминавте"
 
 #: src/features/go/index.tsx
 msgid "You resigned — {opponentName} wins"

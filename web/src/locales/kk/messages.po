@@ -53,6 +53,11 @@ msgstr "[орнатылмаған]"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {# файл өзгертілді} other {# файл өзгертілді}}"
 
+#. placeholder {0}: moveList.length
+#: src/features/go/index.tsx
+msgid "{0, plural, one {# move} other {# moves}}"
+msgstr ""
+
 #. placeholder {0}: visible.length
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 msgid "{0, plural, one {# result} other {# results}}"
@@ -119,10 +124,6 @@ msgstr "{name} тең ойыннан бас тартты"
 msgid "{name} offered a draw"
 msgstr "{name} тең ойынды ұсынды"
 
-#: src/features/go/components/move-line.tsx
-msgid "{name} passed"
-msgstr "{name} жүрісті өткізіп жіберді"
-
 #: src/features/go/components/chat-message-list.tsx
 msgid "{name} resigned"
 msgstr "{name} берілді"
@@ -167,10 +168,6 @@ msgstr "{size}×{size} Go тақтасы, кезегіңіз. Шарлау үш�
 #: src/features/go/components/go-board.tsx
 msgid "{size}×{size} Go board, your turn. Use arrow keys to navigate and Enter or Space to place a white stone."
 msgstr "{size}×{size} Go тақтасы, кезегіңіз. Шарлау үшін көрсеткі пернелерді және ақ тас қою үшін Enter немесе Space пайдаланыңыз."
-
-#: src/features/go/components/move-line.tsx
-msgid "{subject} played <0>{moveLabel}</0>"
-msgstr "{subject} жүрді <0>{moveLabel}</0>"
 
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
 msgid "{topicLabel} moved to the {categoryLabel} category"
@@ -1042,8 +1039,8 @@ msgid "Draw agreed"
 msgstr "Тең ойынға келісілді"
 
 #: src/features/go/index.tsx
-msgid "Draw offered — waiting for {opponentName}"
-msgstr "Тең ойын ұсынылды — {opponentName} күтілуде"
+msgid "Draw offered"
+msgstr ""
 
 #: src/features/go/stats.tsx
 msgid "Drawn"
@@ -1964,6 +1961,8 @@ msgstr "Ата-ана"
 
 #: src/features/go/index.tsx
 #: src/features/go/index.tsx
+#: src/features/go/index.tsx
+#: src/features/go/index.tsx
 msgid "Pass"
 msgstr "Өту"
 
@@ -2654,6 +2653,10 @@ msgstr "Бұл ойын мен оның чатын біржола жояды. Б
 msgid "Thursday"
 msgstr "Бейсенбі"
 
+#: src/features/go/index.tsx
+msgid "Time used"
+msgstr ""
+
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "To"
 msgstr "Қайда"
@@ -2900,17 +2903,13 @@ msgstr "Жыл"
 msgid "Yes"
 msgstr "Иә"
 
-#: src/features/go/components/move-line.tsx
+#: src/features/go/index.tsx
 msgid "You"
 msgstr "Сіз"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."
 msgstr "Сізде бұл бөлімге кіру мүмкіндігі жоқ."
-
-#: src/features/go/components/move-line.tsx
-msgid "You passed"
-msgstr "Сіз жүрісті өткізіп жібердіңіз"
 
 #: src/features/go/index.tsx
 msgid "You resigned — {opponentName} wins"

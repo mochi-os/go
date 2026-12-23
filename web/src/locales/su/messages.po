@@ -53,6 +53,11 @@ msgstr "[teu disetel]"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {# file dirobah} other {# file dirobah}}"
 
+#. placeholder {0}: moveList.length
+#: src/features/go/index.tsx
+msgid "{0, plural, one {# move} other {# moves}}"
+msgstr ""
+
 #. placeholder {0}: visible.length
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 msgid "{0, plural, one {# result} other {# results}}"
@@ -119,10 +124,6 @@ msgstr "{name} nampik seri"
 msgid "{name} offered a draw"
 msgstr "{name} nawarkeun seri"
 
-#: src/features/go/components/move-line.tsx
-msgid "{name} passed"
-msgstr "{name} ngaliwatan giliran"
-
 #: src/features/go/components/chat-message-list.tsx
 msgid "{name} resigned"
 msgstr "{name} nyerah"
@@ -167,10 +168,6 @@ msgstr "Papan Go {size}×{size}, giliran anjeun. Paké tombol panah pikeun navig
 #: src/features/go/components/go-board.tsx
 msgid "{size}×{size} Go board, your turn. Use arrow keys to navigate and Enter or Space to place a white stone."
 msgstr "Papan Go {size}×{size}, giliran anjeun. Paké tombol panah pikeun navigasi sarta Enter atawa Spasi pikeun nempatkeun batu bodas."
-
-#: src/features/go/components/move-line.tsx
-msgid "{subject} played <0>{moveLabel}</0>"
-msgstr "{subject} maénkeun <0>{moveLabel}</0>"
 
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
 msgid "{topicLabel} moved to the {categoryLabel} category"
@@ -1042,8 +1039,8 @@ msgid "Draw agreed"
 msgstr "Seri disatujuan"
 
 #: src/features/go/index.tsx
-msgid "Draw offered — waiting for {opponentName}"
-msgstr "Tawaran seri — ngantosan {opponentName}"
+msgid "Draw offered"
+msgstr ""
 
 #: src/features/go/stats.tsx
 msgid "Drawn"
@@ -1964,6 +1961,8 @@ msgstr "Kolot"
 
 #: src/features/go/index.tsx
 #: src/features/go/index.tsx
+#: src/features/go/index.tsx
+#: src/features/go/index.tsx
 msgid "Pass"
 msgstr "Lulus"
 
@@ -2654,6 +2653,10 @@ msgstr "Ieu bakal ngahapus kaulinan sareng obrolanana sacara permanén. Tindakan
 msgid "Thursday"
 msgstr "Kemis"
 
+#: src/features/go/index.tsx
+msgid "Time used"
+msgstr ""
+
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "To"
 msgstr "Ka"
@@ -2900,17 +2903,13 @@ msgstr "Taun"
 msgid "Yes"
 msgstr "Enya"
 
-#: src/features/go/components/move-line.tsx
+#: src/features/go/index.tsx
 msgid "You"
 msgstr "Anjeun"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."
 msgstr "Anjeun teu gaduh aksés kana bagian ieu."
-
-#: src/features/go/components/move-line.tsx
-msgid "You passed"
-msgstr "Anjeun ngaliwatan giliran"
 
 #: src/features/go/index.tsx
 msgid "You resigned — {opponentName} wins"

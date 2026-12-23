@@ -53,6 +53,11 @@ msgstr "[সেট নয়]"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {#টি ফাইল পরিবর্তিত} other {#টি ফাইল পরিবর্তিত}}"
 
+#. placeholder {0}: moveList.length
+#: src/features/go/index.tsx
+msgid "{0, plural, one {# move} other {# moves}}"
+msgstr ""
+
 #. placeholder {0}: visible.length
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 msgid "{0, plural, one {# result} other {# results}}"
@@ -119,10 +124,6 @@ msgstr "{name} ড্র প্রত্যাখ্যান করেছেন
 msgid "{name} offered a draw"
 msgstr "{name} ড্র-এর প্রস্তাব দিয়েছেন"
 
-#: src/features/go/components/move-line.tsx
-msgid "{name} passed"
-msgstr "{name} পাস করেছেন"
-
 #: src/features/go/components/chat-message-list.tsx
 msgid "{name} resigned"
 msgstr "{name} হার মেনে নিয়েছেন"
@@ -167,10 +168,6 @@ msgstr "{size}×{size} Go বোর্ড, আপনার পালা। ন�
 #: src/features/go/components/go-board.tsx
 msgid "{size}×{size} Go board, your turn. Use arrow keys to navigate and Enter or Space to place a white stone."
 msgstr "{size}×{size} Go বোর্ড, আপনার পালা। নেভিগেট করতে তীর কী এবং সাদা পাথর রাখতে Enter বা Space ব্যবহার করুন।"
-
-#: src/features/go/components/move-line.tsx
-msgid "{subject} played <0>{moveLabel}</0>"
-msgstr "{subject} <0>{moveLabel}</0> খেলেছেন"
 
 #: ../../../lib/web/src/hooks/use-notification-category-picker.ts
 msgid "{topicLabel} moved to the {categoryLabel} category"
@@ -1042,8 +1039,8 @@ msgid "Draw agreed"
 msgstr "ড্র গৃহীত হয়েছে"
 
 #: src/features/go/index.tsx
-msgid "Draw offered — waiting for {opponentName}"
-msgstr "ড্র প্রস্তাব করা হয়েছে — {opponentName}-এর জন্য অপেক্ষা করা হচ্ছে"
+msgid "Draw offered"
+msgstr ""
 
 #: src/features/go/stats.tsx
 msgid "Drawn"
@@ -1964,6 +1961,8 @@ msgstr "প্যারেন্ট"
 
 #: src/features/go/index.tsx
 #: src/features/go/index.tsx
+#: src/features/go/index.tsx
+#: src/features/go/index.tsx
 msgid "Pass"
 msgstr "পাস"
 
@@ -2654,6 +2653,10 @@ msgstr "এটি গেম এবং এর চ্যাট স্থায়�
 msgid "Thursday"
 msgstr "বৃহস্পতিবার"
 
+#: src/features/go/index.tsx
+msgid "Time used"
+msgstr ""
+
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "To"
 msgstr "গন্তব্য"
@@ -2900,17 +2903,13 @@ msgstr "বছর"
 msgid "Yes"
 msgstr "হ্যাঁ"
 
-#: src/features/go/components/move-line.tsx
+#: src/features/go/index.tsx
 msgid "You"
 msgstr "আপনি"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."
 msgstr "এই বিভাগে আপনার অ্যাক্সেস নেই।"
-
-#: src/features/go/components/move-line.tsx
-msgid "You passed"
-msgstr "আপনি পাস করেছেন"
 
 #: src/features/go/index.tsx
 msgid "You resigned — {opponentName} wins"
