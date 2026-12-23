@@ -44,6 +44,13 @@ export interface Game {
   created: number
 }
 
+/** Whose move it is, from the position the list row already carries. */
+export function isMyTurn(game: Game, myIdentity: string): boolean {
+  if (game.status !== 'active') return false
+  const mine = game.black === myIdentity ? 'b' : 'w'
+  return game.fen.split(' ')[1] === mine
+}
+
 type MessageType = 'message' | 'move' | 'system'
 
 export interface GameMessage {

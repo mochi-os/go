@@ -6,7 +6,7 @@ import { useCallback, useMemo } from 'react'
 import { Outlet } from '@tanstack/react-router'
 import { useLingui } from '@lingui/react/macro'
 import { GameRouteLayout, useAuthStore } from '@mochi/web'
-import { getOpponentName, isLiveStatus, type Game } from '@/api/games'
+import { getOpponentName, isLiveStatus, isMyTurn, type Game } from '@/api/games'
 import { useGamesQuery } from '@/hooks/useGames'
 import { NewGame } from '@/features/go/components/new-game'
 
@@ -43,12 +43,19 @@ export function GoLayout() {
     [myIdentity]
   )
 
+  const badge = useCallback(
+    (game: Game) =>
+      myIdentity && isMyTurn(game, myIdentity) ? '!' : undefined,
+    [myIdentity]
+  )
+
   return (
     <GameRouteLayout
       games={games}
       appName='go'
       gameTitle={gameTitle}
       opponentId={opponentId}
+      badge={badge}
       isLive={isLive}
       labels={{
         active: t`Active games`,

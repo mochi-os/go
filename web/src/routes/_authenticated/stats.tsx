@@ -6,5 +6,8 @@ import { createFileRoute } from '@tanstack/react-router'
 import { GoStats } from '@/features/go/stats'
 
 export const Route = createFileRoute('/_authenticated/stats')({
+  // The opponent whose games are listed. Without one it is the whole record.
+  validateSearch: (search: Record<string, unknown>): { opponent?: string } =>
+    typeof search.opponent === 'string' ? { opponent: search.opponent } : {},
   component: GoStats,
 })
